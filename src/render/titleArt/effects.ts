@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { KEY } from "./textures";
 import { rng } from "../painterly";
 import { SERIF } from "../../ui/theme";

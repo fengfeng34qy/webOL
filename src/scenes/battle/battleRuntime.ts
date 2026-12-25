@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 战斗场景运行时辅助：血条/铭牌刷新、倍速与延迟、特效配置读取。 */
 import type { BattleScene } from "../BattleScene";
 import { BUFF_LABELS, CLASS_PROFILE, CONTROL_LABELS, FxProfile, SKILL_PROFILE, UnitView, YAO_PROFILE } from "./battleDefs";

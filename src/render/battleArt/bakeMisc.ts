@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { bakeArena } from "./bakeArena";
 import { bakeSky } from "./bakeSky";
 import { canvasTexture } from "../quality";

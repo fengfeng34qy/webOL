@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { quadPoints } from "./textures";
 export const BRICK = 0xfff0d0;
 export const BRICK_SHADE = 0xe8d3a8;

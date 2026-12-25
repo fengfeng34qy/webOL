@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /* ============================================================
  * ThreeFxLayer —— 游戏内沧浪诀 Three.js 特效叠层
  *

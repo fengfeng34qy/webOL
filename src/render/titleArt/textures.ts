@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { rng } from "../painterly";
 import { canvasTexture } from "../quality";
 export const KEY = {

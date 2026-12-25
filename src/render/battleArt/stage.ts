@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { BATTLE, BattlePalette, PALETTES } from "./palette";
 import { paintBamboo, paintGate, paintPine, paintSoftVignette, spawnFireflies, spawnPetals } from "../titleArt";
 import { paintRidge, rng } from "../painterly";

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import type { ItemTipData, ItemTipLine } from "../../render/itemTip";
 import { CELL_BG, CELL_EDGE, FRAME_BROWN, PARCH, PARCH_D, UI_FONT } from "../../ui/theme";
 import type { EquipInstance } from "../../data/equipment";

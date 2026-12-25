@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { KEY } from "./textures";
 import { rng } from "../painterly";
 export function paintTitleSky(scene: Phaser.Scene, w: number, h: number): Phaser.GameObjects.Image {

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { canvasTexture } from "../quality";
 import type { BattlePalette } from "./palette";
 import { BATTLE } from "./palette";

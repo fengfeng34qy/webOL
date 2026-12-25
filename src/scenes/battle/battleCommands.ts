@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 指令阶段交互：可选法术/道具列表、指令窗重建、选点、属性面板入口。 */
 import type { BattleScene } from "../BattleScene";
 import { FEET_Y, UnitView } from "./battleDefs";

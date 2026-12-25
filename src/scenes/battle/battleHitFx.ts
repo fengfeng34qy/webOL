@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 受击表现：命中特效、闪白、飘字、死亡与状态同步。 */
 import type { BattleScene } from "../BattleScene";
 import { FxProfile, UnitView } from "./battleDefs";

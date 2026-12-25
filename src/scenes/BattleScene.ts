@@ -279,6 +279,15 @@ export class BattleScene extends Phaser.Scene {
 }
 
 
-Object.assign(BattleScene.prototype, {
+/**
+ * 把 battle/ 下的纯函数挂到场景原型上：调用 this.drawBars(...) 时自动把场景实例作为首参传入，
+ * 既保留原 BattleScene 方法调用面，又让各职责模块保持为可独立测试的纯函数。
+ */
+const sceneMethods: Record<string, (scene: BattleScene, ...args: never[]) => unknown> = {
   getDamageFloats, getThreeFx, playIntro, syncInitialStats, createView, rotateNeidanArrays, refreshBattleHud, refreshTeamPlates, drawBars, trailHp, speed, delay, hitStop, livingPlayers, selectedUnit, spellsForActor, masteryFor, spellEntries, itemEntries, rebuildCommandBar, hitRectOf, viewAtPointer, openCharacterPanel, hasOpenCharacterPanel, closeCharacterPanels, selectUnit, commitUnitAction, submitCommands, capturePlaybackState, applyPlaybackState, syncBattleState, startCountdown, stopCountdown, beginSelection, onCommandPick, beginTargeting, commitTarget, cancelTargeting, clearTargeting, profileFor, syncStatusEvent, playGroup, windup, impactFx, tweenPos, flash, floatDamage, floatHeal, floatStatus, death, pushLog, playNext, toResult, finishBattle,
-});
+};
+for (const [name, fn] of Object.entries(sceneMethods)) {
+  (BattleScene.prototype as unknown as Record<string, unknown>)[name] = function (this: BattleScene, ...args: unknown[]) {
+    return fn(this, ...(args as never[]));
+  };
+}

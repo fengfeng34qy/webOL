@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 召唤兽属性绘制与内容分派（drawContent / drawPet）。 */
 import { PET_IDLE_CHANGED, type PanelDrawCtx, attributeAllocator, fieldRow } from "./characterRows";
 import { drawHero } from "./heroDraw";

@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { brightSunKey, quadPoints } from "./textures";
 import { seededRng } from "../../shared/random";
 export function paintBrightRidge(

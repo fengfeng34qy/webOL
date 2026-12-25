@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 事件回放：按序演出技能/普攻/非技能事件（playGroup）。 */
 import type { BattleScene } from "../BattleScene";
 import { BUFF_LABELS, CONTROL_LABELS, UnitView, voiceFor, weaponFor } from "./battleDefs";

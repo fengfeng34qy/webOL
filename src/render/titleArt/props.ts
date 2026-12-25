@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { KEY } from "./textures";
 export function paintPine(scene: Phaser.Scene, x: number, y: number, scale: number, depth = 30): void {
   scene.add.image(x, y, KEY.pine).setOrigin(0, 0).setScale(scale).setTint(0x060a12).setAlpha(0.97).setDepth(depth);

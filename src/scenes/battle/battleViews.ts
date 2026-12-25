@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 战场视图：单位立绘装配、初始属性同步、入场演出。 */
 import type { BattleScene } from "../BattleScene";
 import { FEET_Y, NEIDAN_ARRAY_FLATTEN, NEIDAN_ARRAY_PERIOD_MS, NEIDAN_ARRAY_SIZE, UnitView, slotPositionByIndex } from "./battleDefs";

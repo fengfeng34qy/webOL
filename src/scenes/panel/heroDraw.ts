@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 /** 人物属性绘制（drawHero）。 */
 import { RACE_CN, type PanelDrawCtx, attributeAllocator, fieldRow } from "./characterRows";
 import { CLASSES, INITIAL_ATTRIBUTES, PLAYER_UNITS, playerStatsAt, unitDisplayName } from "../../data/units";

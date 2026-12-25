@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { canvasTexture } from "../quality";
 import { seededRng } from "../../shared/random";
 import { MAP } from "../mapArt";
