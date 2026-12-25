@@ -10,9 +10,6 @@ import { getConfig } from "./configStore";
 
 /** 四界 */
 export type Realm = "tian" | "mo" | "ren" | "xiuluo";
-export const REALM_CN: Record<Realm, string> = {
-  tian: "天界", mo: "魔界", ren: "人界", xiuluo: "修罗",
-};
 /** 本项目接入战斗的 5 种技能；其余模板 skillType='none' 仅展示 */
 export type NeidanSkillType =
   | "none"
@@ -116,9 +113,6 @@ export function allNeidans(): NeidanTemplate[] {
 }
 export function neidanById(id: string): NeidanTemplate | undefined {
   return allNeidans().find((n) => n.neidanId === id);
-}
-export function neidanName(id: string): string {
-  return neidanById(id)?.name ?? id;
 }
 
 /** 内丹经验升级曲线（本项目简化，与召唤兽 expToNext 分开） */

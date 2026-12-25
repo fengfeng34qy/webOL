@@ -882,14 +882,6 @@ export function addGroundPool(
     .setDepth(9.5);
 }
 
-export function dimTexture(): string {
-  return "b_dim";
-}
-
 export function swashTexture(): string {
   return "b_swash";
-}
-
-export function paletteFor(chapterId: number): BattlePalette {
-  return PALETTES[chapterId] ?? PALETTES[1];
 }

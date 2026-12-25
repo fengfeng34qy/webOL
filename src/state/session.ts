@@ -4,7 +4,6 @@ import {
   templateById,
   type EquipInstance,
   type EquipLoadout,
-  type EquipSlot,
   type EquippedMap,
   loadoutBonuses,
 } from "../data/equipment";
@@ -613,10 +612,6 @@ export function clampUnitVitals(session: GameSessionState): void {
     unit.hp = Math.max(0, Math.min(max.hp, Math.floor(unit.hp ?? max.hp)));
     unit.mp = Math.max(0, Math.min(max.mp, Math.floor(unit.mp ?? max.mp)));
   }
-}
-
-export function isEquipSlot(value: string): value is EquipSlot {
-  return ["cloak", "helm", "weapon", "armor", "trinket", "shoes", "mask", "necklace", "lring", "rring", "belt", "amulet"].includes(value);
 }
 
 /**

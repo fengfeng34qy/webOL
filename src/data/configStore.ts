@@ -79,8 +79,3 @@ export function applyConfig(data: GameConfig): void {
 export function getConfig(): GameConfig {
   return current;
 }
-
-/** 恢复为构建期降级副本（测试用） */
-export function resetToSeed(): void {
-  current = SEED_CONFIG;
-}

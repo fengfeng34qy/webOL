@@ -415,20 +415,12 @@ export function isSpellForUnit(id: string, unitId: string): boolean {
   return spellsForUnit(unitId).some((spell) => spell.id === id);
 }
 
-export function isSpellForClass(id: string, classId: ClassId): boolean {
-  return spellsForClass(classId).some((spell) => spell.id === id);
-}
-
 export function spellCategorySummary(unitId: string): string {
   return [...new Set(spellsForUnit(unitId).map((spell) => spell.categoryLabel ?? "法术"))].join("·");
 }
 
 export function xuanjianeSpells(): SkillDef[] {
   return XUANJIANE_SPELL_IDS.map((id) => SKILLS[id]);
-}
-
-export function isXuanjianeSpell(id: string): boolean {
-  return (XUANJIANE_SPELL_IDS as readonly string[]).includes(id);
 }
 
 export function xuanjianeMasteryCap(level: number): number {
@@ -515,10 +507,6 @@ const PET_SPELL_LEVELS = [10, 30, 50, 70] as const;
 export function petSpellsForLevel(level: number): SkillDef[] {
   const count = PET_SPELL_LEVELS.filter((required) => level >= required).length;
   return SKILLS_LIST.slice(0, count);
-}
-
-export function petSpellForLevel(level: number): SkillDef | undefined {
-  return petSpellsForLevel(level).at(-1);
 }
 
 const SKILLS_LIST: SkillDef[] = [

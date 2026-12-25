@@ -18,9 +18,6 @@ export const ELEMENT_COUNTER: Record<Element, Element> = {
   water: "fire",
   fire: "metal",
 };
-export const ELEMENT_CN: Record<Element, string> = {
-  metal: "金", wood: "木", water: "水", fire: "火", earth: "土",
-};
 
 export interface ClassDef {
   id: ClassId;

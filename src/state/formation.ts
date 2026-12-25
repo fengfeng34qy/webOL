@@ -64,24 +64,3 @@ export function formationForSession(session: GameSessionState): FormationSlot[] 
     return { unitId: unit.unitId, row, col };
   });
 }
-
-/** 保证 3×3 内不重叠地放下玩家；若目标格被占则找最近空位 */
-export function placeUnit(
-  slots: FormationSlot[],
-  unitId: string,
-  row: number,
-  col: number,
-): FormationSlot[] {
-  const next = slots.map((s) => ({ ...s }));
-  const me = next.find((s) => s.unitId === unitId);
-  if (!me) return next;
-  const occupant = next.find((s) => s.unitId !== unitId && s.row === row && s.col === col);
-  if (occupant) {
-    // 交换
-    occupant.row = me.row;
-    occupant.col = me.col;
-  }
-  me.row = row;
-  me.col = col;
-  return next;
-}

@@ -294,18 +294,6 @@ export function showUltBanner(
   });
 }
 
-export function makeSealBadge(scene: Phaser.Scene, x: number, y: number, char: string, depth = 70): Phaser.GameObjects.Container {
-  const c = scene.add.container(x, y).setDepth(depth).setRotation(-0.06);
-  const g = scene.add.graphics();
-  g.fillStyle(SEAL, 0.95);
-  g.fillRoundedRect(-14, -14, 28, 28, 2);
-  g.lineStyle(0.7, 0xf0dcc0, 0.55);
-  g.strokeRoundedRect(-10, -10, 20, 20, 1);
-  const t = scene.add.text(0, 0, char, { fontFamily: SERIF, fontSize: "13px", color: "#f6e9d2" }).setOrigin(0.5);
-  c.add([g, t]);
-  return c;
-}
-
 export interface CommandMenuEntry {
   id: string;
   label: string;
