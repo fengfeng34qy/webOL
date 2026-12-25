@@ -5,6 +5,7 @@ import { unitAvatarKey, unitPortraitKey } from "../../render/standee";
 import { CLASSES, HERO_ELEMENTS, HERO_RESISTANCES, PLAYER_UNITS, expToNext } from "../../data/units";
 import type { UnitRuntime } from "../../systems/battle";
 import { showToast } from "../../render/toast";
+import { preloadSpellCastSounds } from "../../audio/spellSounds";
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "../../render/quality";
 import { addHudBands, makeChapterTag, makeCombatantHud, makeRoundMedallion } from "../../render/battleHud";
 import { equipmentLoadout } from "../../state/session";
@@ -316,6 +317,7 @@ export function bindBattleHotkeys(scene: BattleScene): void {
 }
 
 export function startBattleIntro(scene: BattleScene, chapter: { title: string }, level: LevelDef): void {
+  preloadSpellCastSounds();
   scene.cameras.main.fadeIn(420, 4, 8, 14);
   const generation = scene.lifecycleGeneration;
   void scene.playIntro(chapter.title, level.name).then(async () => {

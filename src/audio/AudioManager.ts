@@ -61,6 +61,8 @@ class AudioManager {
   private bgmBus: GainNode | null = null;
   private combatBus: GainNode | null = null;
   private combatReverb: AudioNode | null = null;
+  /** 静态音频文件（原版法术 wav 等）的加载 Promise 缓存，失败也缓存避免重复拉取/刷告警 */
+  private assetLoads = new Map<string, Promise<AudioBuffer | null>>();
   private bgm: BgmPlayer | null = null;
   private settings = loadSettings();
   private gestureBound = false;
@@ -207,6 +209,64 @@ class AudioManager {
       castSfx(c.ctx, c.mix, o);
     } catch {
       /* ignore */
+    }
+  }
+
+  /** 预加载 public/assets 下的静态音频文件（原版法术 wav 等），不播放；无音频上下文或失败时静默。 */
+  preloadAsset(path: string): void {
+    const ctx = this.ensureCtx();
+    if (ctx) void this.loadAsset(ctx, path);
+  }
+
+  /**
+   * 播放 public/assets 下的整段音频文件（如大话2 原版法术音效），走音效总线，
+   * 遵守静音/音效音量设置；首次调用会拉取并解码缓存，解码完成后再播放。
+   */
+  playAsset(path: string, o: { pan?: number; volume?: number } = {}): void {
+    if (this.settings.muted) return;
+    const ctx = this.ensureCtx();
+    if (!ctx || !this.sfxBus) return;
+    void this.loadAsset(ctx, path).then((buf) => {
+      if (!buf || this.settings.muted) return;
+      this.startAsset(ctx, buf, o);
+    });
+  }
+
+  private loadAsset(ctx: AudioContext, path: string): Promise<AudioBuffer | null> {
+    let p = this.assetLoads.get(path);
+    if (!p) {
+      p = fetch(`assets/${path}`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.arrayBuffer();
+        })
+        .then((data) => ctx.decodeAudioData(data))
+        .catch((err) => {
+          console.warn(`[audio] 加载音频失败: assets/${path}`, err);
+          return null;
+        });
+      this.assetLoads.set(path, p);
+    }
+    return p;
+  }
+
+  private startAsset(ctx: AudioContext, buf: AudioBuffer, o: { pan?: number; volume?: number }): void {
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const gain = ctx.createGain();
+      gain.gain.value = o.volume ?? 1;
+      src.connect(gain);
+      if (o.pan && typeof ctx.createStereoPanner === "function") {
+        const panner = ctx.createStereoPanner();
+        panner.pan.value = Math.max(-1, Math.min(1, o.pan));
+        gain.connect(panner).connect(this.sfxBus!);
+      } else {
+        gain.connect(this.sfxBus!);
+      }
+      src.start();
+    } catch {
+      /* 音频失败不阻塞战斗 */
     }
   }
 

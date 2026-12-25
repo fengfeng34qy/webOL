@@ -8,6 +8,7 @@ import { SKILLS } from "../../data/skills";
 import { SPELL_FX_IMPACT_MS, getSpellSeqFx } from "../../render/spellSeqFx";
 import { THREE_FX_IMPACT_MS } from "../../render/threeFx";
 import { audio } from "../../audio/AudioManager";
+import { SPELL_CAST_SOUND } from "../../audio/spellSounds";
 import { materialForUnit } from "../../audio/combat";
 import { showToast } from "../../render/toast";
 import { showUltBanner } from "../../render/battleHud";
@@ -185,7 +186,10 @@ export async function playGroup(scene: BattleScene, group: BattleEvent[]): Promi
         const v = scene.views.get(e.uid);
         return v ? { x: v.root.x, y: v.root.y } : { x: tx, y: ty + 44 };
       });
-      audio.cast({ pan: atkPan, ultimate: false, spirit: true });
+      // 施法音效：玄剑娥施放天诛地灭用大话2 原版 06050 配套的 0605.wav 替代合成施法声
+      const castWav = SPELL_CAST_SOUND[skillEv.skillId];
+      if (castWav) audio.playAsset(castWav, { pan: atkPan });
+      else audio.cast({ pan: atkPan, ultimate: false, spirit: true });
       const played = getSpellSeqFx().play(skillEv.skillId, targets);
       // 等雷击落地（命中帧）再进入伤害结算；贴图未就绪时退回短延迟，不卡战斗流程
       await scene.delay(played ? (SPELL_FX_IMPACT_MS[skillEv.skillId] ?? 110) : 110);
