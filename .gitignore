@@ -29,6 +29,8 @@ npm-debug.log*
 dhxy2/
 prototypes/
 .opencode/
+# 大话2 原版法术序列帧图集（天诛地灭 06050 等）：本地从 dhxy2/magic_extracted 拷入，版权素材禁入库
+public/assets/magic_extracted/
 
 # 数据库备份（含用户数据）
 db/backups/
