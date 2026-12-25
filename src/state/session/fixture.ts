@@ -1,5 +1,5 @@
 /** 会话 fixture：Mock 满级会话与新用户初始会话。 */
-import { unitMaxStats } from "./helpers";
+import { unitMaxStats } from "./stats";
 import { GameSessionState } from "./types";
 import { getConfig, getUserId } from "../../data/configStore";
 import { BAG_SIZE, emptyBag } from "../../data/items";

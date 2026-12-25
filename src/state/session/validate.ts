@@ -1,5 +1,5 @@
 /** 会话校验：结构、数值守恒、装备/内丹/法术熟练度合法性。 */
-import { unitMaxStats } from "./helpers";
+import { unitMaxStats } from "./stats";
 import { GameSessionState } from "./types";
 import { BAG_SIZE, itemById } from "../../data/items";
 import { instanceRequirementError, templateById } from "../../data/equipment";

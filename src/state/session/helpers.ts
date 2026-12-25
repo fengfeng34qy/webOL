@@ -1,11 +1,10 @@
 /** 会话读取辅助：主角/银两/背包/装备/气血与内丹摘要。 */
 import { sessionProvider } from "./provider";
 import { GameSessionState } from "./types";
-import { PLAYER_UNITS, playerStatsAt, unitDisplayName } from "../../data/units";
+export { equipmentLoadout, unitMaxStats } from "./stats";
+import { unitMaxStats } from "./stats";
+import { unitDisplayName } from "../../data/units";
 import type { Bag } from "../../data/items";
-import { loadoutBonuses } from "../../data/equipment";
-import { aggregateNeidans, applyNeidanToStats } from "../../data/neidans";
-import type { EquipLoadout } from "../../data/equipment";
 export function sessionHero(session: GameSessionState): { id: string; name: string } {
   const hero = session.units.find((unit) => unit.kind === "hero");
   if (!hero) throw new Error("会话缺少主角");
@@ -18,23 +17,6 @@ export function silverAmount(session: GameSessionState): number {
 
 export function cloneBag(bag: Bag): Bag {
   return bag.map((slot) => slot ? { ...slot } : null);
-}
-
-export function equipmentLoadout(session: GameSessionState): EquipLoadout {
-  return {
-    equipped: session.equipment.equipped,
-    instances: session.equipment.owned,
-  };
-}
-
-export function unitMaxStats(session: GameSessionState, unitId: string): ReturnType<typeof playerStatsAt> {
-  const unit = session.units.find((entry) => entry.unitId === unitId);
-  const classId = PLAYER_UNITS[unitId]?.classId;
-  if (!unit || !classId) throw new Error(`unknown player unit: ${unitId}`);
-  // 召唤兽不穿人物装备，避免继承人物装备属性（防御/气血等）
-  const bonus = classId === "chongwu" ? loadoutBonuses({}) : loadoutBonuses(equipmentLoadout(session));
-  const base = playerStatsAt(classId, unit.level, unit.attributes, bonus);
-  return classId === "chongwu" ? applyNeidanToStats(base, aggregateNeidans(unit.neidans)) : base;
 }
 
 export interface UnitVitals {
