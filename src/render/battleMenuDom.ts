@@ -1,3 +1,4 @@
+import { ELEMENT_CSS, SERIF_COMPACT as SERIF } from "../ui/theme";
 /**
  * 战斗法术 / 道具弹窗（DOM 顶层实现）。
  *
@@ -12,15 +13,6 @@ import type { SpellCategory } from "../data/skills";
 import type { CommandMenuEntry } from "./battleHud";
 import { canvasLayerRect, LOGICAL_WIDTH, overlayViewport, QUALITY_CHANGE_EVENT } from "./quality";
 
-const SERIF = '"Songti SC","STSong","Noto Serif SC","SimSun",serif';
-
-const ELEMENT_COLORS: Record<Element, { bg: string; line: string; text: string }> = {
-  metal: { bg: "#2a2140", line: "#9b83c7", text: "#e6dcff" },
-  wood: { bg: "#173329", line: "#69ad83", text: "#d9f6df" },
-  water: { bg: "#152c40", line: "#6ca8d8", text: "#dcefff" },
-  fire: { bg: "#3a1c1a", line: "#d07b5c", text: "#ffe0cf" },
-  earth: { bg: "#33291a", line: "#c2a162", text: "#f5e8c8" },
-};
 
 const CATEGORY_BY_ELEMENT: Record<Element, SpellCategory> = {
   fire: "fire", metal: "thunder", water: "water", wood: "sleep", earth: "drain",
@@ -281,7 +273,7 @@ export class DomBattleMenu {
   }
 
   private elementBadge(element: Element, size: number, variant = 0): HTMLSpanElement {
-    const c = ELEMENT_COLORS[element] ?? ELEMENT_COLORS.water;
+    const c = ELEMENT_CSS[element] ?? ELEMENT_CSS.water;
     const el = document.createElement("span");
     el.style.cssText = [
       `width:${`calc(${size} * var(--u))`};height:${`calc(${size} * var(--u))`};`,

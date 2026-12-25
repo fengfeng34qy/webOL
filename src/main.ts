@@ -10,6 +10,7 @@ import { applyConfig } from "./data/configStore";
 import { createInitialSession, sessionProvider } from "./state/session";
 import { listRoles, loadGameData, saveUserSession } from "./state/sessionStore";
 import { getAccountId, getCurrentRoleId, setCurrentRoleId } from "./state/roleStore";
+import { UI_FONT as SMALL_TEXT_FONT } from "./ui/theme";
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -45,7 +46,6 @@ const config: Phaser.Types.Core.GameConfig = {
  * 大字号仍保留宋体以维持古风美术风格。此为全局兜底，
  * 各面板（如道具栏）也可在自身显式指定字体。
  */
-const SMALL_TEXT_FONT = '"PingFang SC","Microsoft YaHei","Heiti SC","Noto Sans CJK SC",sans-serif';
 const textFactory = Phaser.GameObjects.GameObjectFactory.prototype.text;
 if (textFactory) {
   Phaser.GameObjects.GameObjectFactory.prototype.text = function (

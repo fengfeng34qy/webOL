@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { canvasTexture } from "./quality";
+import { seededRng } from "../shared/random";
 
 /** 世界地图（青云山门图）专用美术：夜墨卷轴、墨色地景、玉印节点、UI 元件 */
 
@@ -10,17 +11,6 @@ const KEY = {
   paper: "m_paper",
   crane: "m_crane",
 } as const;
-
-function rnd(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 export function ensureMapTextures(scene: Phaser.Scene): void {
   // 夜墨纸面：冷青底 + 纤维 + 墨晕 + 四边焦墨
@@ -39,7 +29,7 @@ export function ensureMapTextures(scene: Phaser.Scene): void {
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
 
-    const rand = rnd(613);
+    const rand = seededRng(613);
     // 纸纤维
     for (let i = 0; i < 420; i++) {
       const y = rand() * h;

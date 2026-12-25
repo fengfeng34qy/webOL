@@ -9,10 +9,9 @@ import { liveSession, type GameSessionState } from "../state/session";
 import { neidanById, neidanExpToNext, neidanSkillDescription } from "../data/neidans";
 import { sessionService } from "../systems/sessionService";
 import { showToast } from "../render/toast";
-import { bindSessionRefresh } from "./panelLifecycle";
+import { UI_FONT } from "../ui/theme";
+import { createPanel } from "../ui/panelKit";
 
-const UI_FONT = '"PingFang SC","Microsoft YaHei","Heiti SC","Noto Sans CJK SC",sans-serif';
-const PANEL_SCALE = 0.82;
 
 export interface NeidanDetailPanelHandle {
   destroy(): void;
@@ -32,10 +31,8 @@ export function openNeidanDetailPanel(
   const px = Math.max(8, Math.min(960 - W - 8, anchorPx + 388)); // 紧挨召唤兽面板右侧（面板宽380）
   const py = Math.round((540 - H) / 2);
 
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE).setDepth(depth);
+  const kit = createPanel({ scene, px, py, w: W, h: H, depth });
+  const root = kit.root;
   const bg = scene.add.graphics();
   root.add(bg);
   // 深红木框
@@ -54,21 +51,13 @@ export function openNeidanDetailPanel(
     const u = currentSession().units.find((x) => x.unitId === unitId);
     return u?.name?.trim() || unitId;
   };
-  const unsubscribe = bindSessionRefresh(() => { rebuild(); }, () => destroyed);
 
   root.add(scene.add.text(px + W / 2, py + 18, "内丹栏", {
     fontFamily: UI_FONT, fontSize: "15px", color: "#f2e8d6", fontStyle: "bold",
   }).setOrigin(0.5));
-  // 右上 X
-  const cx = px + W - 12, cy = py + 18;
-  bg.fillStyle(0x101010, 1); bg.fillCircle(cx, cy, 10);
-  bg.lineStyle(2, 0xc8b98a, 1); bg.strokeCircle(cx, cy, 10);
-  root.add(scene.add.text(cx, cy, "X", {
-    fontFamily: UI_FONT, fontSize: "12px", color: "#f2e8d6", fontStyle: "bold",
-  }).setOrigin(0.5));
+  kit.addCloseButton(px + W - 12, py + 18);
 
   let content: Phaser.GameObjects.Container | null = null;
-  let destroyed = false;
   const rebuild = (): void => {
     content?.destroy(true);
     content = scene.add.container(0, 0);
@@ -130,7 +119,7 @@ export function openNeidanDetailPanel(
       ["吐出", () => {
         if (sessionService.unequipNeidan(unitId, neidanId)) {
           showToast(scene, `${petName()}已吐出内丹${tpl.name}`, { y: 120, depth: depth + 1 });
-          destroy();
+          kit.destroy();
         } else {
           showToast(scene, sessionService.lastError ?? "吐出失败", { y: 120, depth: depth + 1 });
         }
@@ -154,18 +143,8 @@ export function openNeidanDetailPanel(
     });
   };
 
+  kit.refreshOnSession(() => rebuild());
   rebuild();
-  const closeZ = scene.add.zone(cx, cy, 26, 26).setInteractive({ useHandCursor: true });
-  root.add(closeZ);
-  closeZ.on("pointerdown", (pt: Phaser.Input.Pointer) => { pt.event.stopPropagation(); destroy(); });
-
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    unsubscribe();
-    scene.events.off(Phaser.Scenes.Events.SHUTDOWN, destroy);
-    root.destroy(true);
-  };
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, destroy);
-  return { destroy };
+  kit.bringCloseToTop();
+  return { destroy: kit.destroy };
 }

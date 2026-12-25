@@ -1,27 +1,11 @@
 import Phaser from "phaser";
+import { seededRng } from "../shared/random";
+import { lerpColor } from "../shared/color";
 
 /** 程序化“原画级”背景绘制库：天空渐变 / 山峦剪影 / 云雾漂移 / 星月 / 暗角 / 地面材质 */
 
-export function rng(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+export const rng = seededRng;
 
-function lerpColor(a: number, b: number, t: number): number {
-  const ca = Phaser.Display.Color.IntegerToColor(a);
-  const cb = Phaser.Display.Color.IntegerToColor(b);
-  return Phaser.Display.Color.GetColor(
-    Math.round(ca.red + (cb.red - ca.red) * t),
-    Math.round(ca.green + (cb.green - ca.green) * t),
-    Math.round(ca.blue + (cb.blue - ca.blue) * t),
-  );
-}
 
 /** 垂直天空渐变（1px 行 + 轻微抖动防 banding） */
 export function paintSky(

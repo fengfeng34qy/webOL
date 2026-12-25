@@ -33,7 +33,7 @@ import { standeeHitRect, unitAvatarKey, unitPortraitKey, type HitRect, type Stan
 import { FxLayer } from "../render/fx";
 import { applyCameraViewport, LOGICAL_HEIGHT, LOGICAL_WIDTH, setBattleViewport } from "../render/quality";
 import { ActorRig, createActorRig } from "../render/actor";
-import { SERIF } from "../render/titleArt";
+import { SERIF } from "../ui/theme";
 import { addGroundPool, ensureBattleTextures, paintBattleStage, swashTexture } from "../render/battleArt";
 import { NEIDAN_ARRAY_KEYS } from "../render/neidanArrayArt";
 import {

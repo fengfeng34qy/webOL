@@ -5,11 +5,7 @@ import type { Element } from "../data/units";
 import type { SpellCategory } from "../data/skills";
 import { swashTexture } from "./battleArt";
 import { DomBattleMenu } from "./battleMenuDom";
-import { SERIF } from "./titleArt";
-
-const GOLD = 0xe8d9a0;
-const INK = 0x071017;
-const SEAL = 0xa8382c;
+import { GOLD, INK, SEAL, SERIF } from "../ui/theme";
 
 const CN = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
 

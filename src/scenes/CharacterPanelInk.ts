@@ -6,14 +6,13 @@ import { ATTRIBUTE_KEYS, ATTRIBUTE_LABELS, CLASSES, INITIAL_ATTRIBUTES, PET_INIT
 import { equipmentLoadout, liveSession, unitVitals, type GameSessionState, type UnitProgress } from "../state/session";
 import { sessionService } from "../systems/sessionService";
 import { unitAvatarKey, unitPortraitKey, unitTexKey } from "../render/standee";
-import { SERIF } from "../render/titleArt";
+import { SERIF } from "../ui/theme";
+import { createPanel, type PanelHandle } from "../ui/panelKit";
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "../render/quality";
 import { openHeroResistancePanel } from "./HeroResistancePanel";
 import { openPetItemPanel } from "./PetItemPanel";
 import { openNeidanDetailPanel } from "./NeidanDetailPanel";
 import { loadoutBonuses } from "../data/equipment";
-import { bindPanelRaiseOnPointerDown, raisePanel } from "./panelOrder";
-import { bindSessionRefresh } from "./panelLifecycle";
 
 /** 召唤兽参战/待机切换事件：地图场景据此局部刷新右上角头像区，避免整场景重启白屏 */
 export const PET_IDLE_CHANGED = "pet-idle-changed";
@@ -25,9 +24,6 @@ type ResistanceView = Pick<PlayerStats, "resistances" | "elements"> & {
   spellPowerBySchool: PlayerStats["spellPowerBySchool"] | undefined;
   growth: number;
 };
-
-/** 弹窗句柄：统一可销毁 + 置顶能力（抗性/召唤兽道具栏共用） */
-type PanelHandle = { destroy(): void; setDepth(depth: number): void };
 
 /** 人物/召唤兽面板绘制上下文：把 12+ 个散参打包，避免各绘制函数签名冗长 */
 interface PanelDrawCtx {
@@ -44,9 +40,6 @@ interface PanelDrawCtx {
   openNeidanDetail: (unit: string, neidanId: string) => void;
   resistanceDataFor: (id: string) => ResistanceView;
 }
-
-/** 面板整体缩放（保持内部布局比例不变，仅等比缩小弹窗） */
-const PANEL_SCALE = 0.82;
 
 export interface CharacterPanelInkHandle {
   destroy(): void;
@@ -159,48 +152,25 @@ export function openCharacterPanelInk(
   // 人物面板偏右，为左侧抗性窗口留出空间（参考图布局）；召唤兽面板仍居中
   const px = isHero ? Math.round(width - W - 40) : Math.round((width - W) / 2);
   const py = Math.round((height - H) / 2);
-  // 等比缩小面板：root 位置设为 中心×(1-scale)，使缩放后面板中心仍在原处
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE);
-  let resistancePanel: { destroy(): void; setDepth(depth: number): void } | null = null;
-  let petItemPanel: { destroy(): void; setDepth(depth: number): void } | null = null;
+  let resistancePanel: PanelHandle | null = null;
+  let petItemPanel: PanelHandle | null = null;
   let neidanDetailPanel: { destroy(): void } | null = null;
-  let panelDepth = raisePanel(root);
-  const bringToFront = (): void => {
-    panelDepth = raisePanel(root);
-    resistancePanel?.setDepth(panelDepth + 1);
-    petItemPanel?.setDepth(panelDepth + 1);
-  };
-  const stopRaiseBinding = bindPanelRaiseOnPointerDown(scene, root, bringToFront);
-
-  const dragZone = scene.add.zone(px + W / 2, py + H / 2, W, H)
-    .setInteractive({ useHandCursor: true });
-  root.add(dragZone);
-  scene.input.setDraggable(dragZone);
-  dragZone.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
-    pointer.event.stopPropagation();
+  let panelDepth = 0;
+  const kit = createPanel({
+    scene, px, py, w: W, h: H,
+    onRaise: (d) => {
+      panelDepth = d;
+      resistancePanel?.setDepth(d + 1);
+      petItemPanel?.setDepth(d + 1);
+    },
+    onDestroy: () => onClose?.(),
   });
-  dragZone.on("drag", (_pointer: Phaser.Input.Pointer, dragX: number, dragY: number) => {
-    // root.x = 目标世界x - dragZone本地x*scale
-    const boundMinX = -px * PANEL_SCALE;
-    const boundMaxX = width - (px + W) * PANEL_SCALE;
-    const boundMinY = -py * PANEL_SCALE;
-    const boundMaxY = height - (py + H) * PANEL_SCALE;
-    root.x = Phaser.Math.Clamp(dragX - dragZone.x * PANEL_SCALE, boundMinX, boundMaxX);
-    root.y = Phaser.Math.Clamp(dragY - dragZone.y * PANEL_SCALE, boundMinY, boundMaxY);
-  });
-
+  panelDepth = kit.getDepth();
+  const root = kit.root;
+  // 整面板可拖拽（限制在画布内）
+  kit.enableDrag();
   // 唯一关闭入口：右上叉号（先创建，rebuild 后需重新置顶以免被新内容层盖住）
-  const closeX = px + W - 18;
-  const closeY = py + 25;
-  const closeText = scene.add.text(closeX, closeY, "✕", {
-    fontFamily: SERIF, fontSize: "17px", color: "#e8c868",
-  }).setOrigin(0.5);
-  const closeZone = scene.add.zone(closeX, closeY, 28, 28).setInteractive({ useHandCursor: true });
-  root.add(closeText);
-  root.add(closeZone);
+  kit.addCloseButton(px + W - 18, py + 25, "glyph", { fontSize: "17px", hitSize: 28 });
 
   // 会话实时快照：换装/加点后 mutate 会替换会话对象，闭包里的 session 是旧的
   const currentSession = (): GameSessionState => liveSession(session);
@@ -254,36 +224,21 @@ export function openCharacterPanelInk(
       openResistance, openPetItems, openNeidanDetail, resistanceDataFor,
     });
     // 新内容层在 root 末尾，会把叉号盖住；重新置顶叉号与点击区
-    root.bringToTop(closeText);
-    root.bringToTop(closeZone);
+    kit.bringCloseToTop();
   };
   rebuild();
 
-  let destroyed = false;
   // 会话变化（换装/加点/服用内丹）后重绘面板，属性行保持实时；抗性弹窗若开着一并关闭，重开即新值
-  const unsubscribeSession = bindSessionRefresh(rebuild, () => destroyed);
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    unsubscribeSession();
-    scene.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-    stopRaiseBinding();
+  kit.refreshOnSession(() => rebuild());
+  kit.onCleanup(() => {
     resistancePanel?.destroy();
     resistancePanel = null;
     petItemPanel?.destroy();
     petItemPanel = null;
     neidanDetailPanel?.destroy();
     neidanDetailPanel = null;
-    root.destroy(true);
-    onClose?.();
-  };
-  const onShutdown = (): void => { destroy(); };
-  closeZone.on("pointerdown", (p: Phaser.Input.Pointer) => {
-    p.event.stopPropagation();
-    if (p.leftButtonDown()) destroy();
   });
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-  return { destroy, bringToFront };
+  return { destroy: kit.destroy, bringToFront: () => { kit.raise(); } };
 }
 
 function drawContent(ctx: PanelDrawCtx): void {

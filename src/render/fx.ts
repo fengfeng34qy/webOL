@@ -1,15 +1,8 @@
 import Phaser from "phaser";
 import type { Element } from "../data/units";
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "./quality";
+import { ELEMENT_COLOR } from "../ui/theme";
 
-/** 五行特效配色 */
-export const ELEMENT_COLOR: Record<Element, number> = {
-  metal: 0xf0d080,
-  wood: 0x8fd48a,
-  water: 0x7fc8f0,
-  fire: 0xff8a5c,
-  earth: 0xd9b57a,
-};
 
 /** 战斗特效层：刀光、冲击、尘土、残影、弹道等程序化基元 */
 export class FxLayer {

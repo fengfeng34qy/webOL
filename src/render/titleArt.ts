@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { rng } from "./painterly";
 import { canvasTexture } from "./quality";
+import { SERIF } from "../ui/theme";
 
 /**
  * 标题页专用美术资源与绘制工具。
@@ -8,7 +9,6 @@ import { canvasTexture } from "./quality";
  * 预烘焙成纹理，避免 Phaser Graphics 硬边导致的廉价感；仅剪影类用 Graphics。
  */
 
-export const SERIF = '"Songti SC","STSong","Noto Serif SC","SimSun","Source Han Serif SC",serif';
 
 const KEY = {
   halo: "t_halo",

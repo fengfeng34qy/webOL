@@ -33,28 +33,12 @@ import { sessionService } from "../systems/sessionService";
 import { unitTexKey } from "../render/standee";
 import { audio } from "../audio/AudioManager";
 import { showToast } from "../render/toast";
-import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "../render/quality";
-import { bindPanelRaiseOnPointerDown, raisePanel } from "./panelOrder";
 import { buildItemTipData, createItemTip, type ItemTipData, type ItemTipLine } from "../render/itemTip";
 import { drawNeidanPill } from "../render/itemIcon";
-import { bindSessionRefresh } from "./panelLifecycle";
+import { CELL_BG, CELL_EDGE, FRAME_BROWN, INK_TEXT as INK, PARCH, PARCH_D, UI_FONT } from "../ui/theme";
+import { createPanel } from "../ui/panelKit";
 
-/**
- * 道具栏专用字体：黑体（无衬线）。
- * 宋体系（SERIF）在 11~14px 小字号下横细竖粗、低分辨率渲染后笔画糊，
- * 黑体笔画均匀、字面饱满，是本项目小字号文字清晰度的修复方案。
- */
-const UI_FONT = '"PingFang SC","Microsoft YaHei","Heiti SC","Noto Sans CJK SC",sans-serif';
 
-/** 面板整体缩放（保持内部布局比例不变，仅等比缩小弹窗） */
-const PANEL_SCALE = 0.82;
-
-const INK = "#3a2a18";
-const PARCH = 0xd9c9a3;      // 羊皮纸底
-const PARCH_D = 0xc4b189;
-const FRAME_BROWN = 0x6b4a2a;
-const CELL_BG = 0x1c1c1c;
-const CELL_EDGE = 0x8a7a5a;
 const CASH_COLOR = "#3ad6d6"; // 官方现金数字为青色
 
 export interface EquipmentPanelHandle {
@@ -87,46 +71,24 @@ export function openEquipmentPanel(
   const bagCellH = 56, bagGap = 2;
   const bagH = bagCellH * 4 + bagGap * 3; // 背包区总高
 
-  // 等比缩小：root 位置设为 中心×(1-scale)，保持面板视觉中心不变
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE);
-  let panelDepth = raisePanel(root);
+  let panelDepth = 0;
+  const kit = createPanel({
+    scene, px, py, w: W, h: H,
+    onRaise: (d) => { panelDepth = d; tipCtrl.setDepth(d); },
+  });
+  panelDepth = kit.getDepth();
+  const root = kit.root;
 
   const bg = scene.add.graphics();
   root.add(bg);
   drawWindowChrome(bg, scene, root, W, H, px, py, bagY, bagH);
 
-  const dragZone = scene.add.zone(px + W / 2, py + H / 2, W, H)
-    .setInteractive({ useHandCursor: true });
-  root.add(dragZone);
-  scene.input.setDraggable(dragZone);
-  dragZone.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
-    pointer.event.stopPropagation();
-  });
-  dragZone.on("dragstart", () => {
-    closeTip();
-  });
-  dragZone.on("drag", (_pointer: Phaser.Input.Pointer, dragX: number, dragY: number) => {
-    root.x = Phaser.Math.Clamp(
-      dragX - dragZone.x * PANEL_SCALE, -px * PANEL_SCALE, LOGICAL_WIDTH - (px + W) * PANEL_SCALE,
-    );
-    root.y = Phaser.Math.Clamp(
-      dragY - dragZone.y * PANEL_SCALE, -py * PANEL_SCALE, LOGICAL_HEIGHT - (py + H) * PANEL_SCALE,
-    );
-  });
+  kit.enableDrag({ onDragStart: () => closeTip() });
 
   const view = scene.add.container(0, 0);
   root.add(view);
 
-  let destroyed = false;
   const tipCtrl = createItemTip(scene, () => panelDepth);
-  const bringToFront = (): void => {
-    panelDepth = raisePanel(root);
-    tipCtrl.setDepth(panelDepth);
-  };
-  const stopRaiseBinding = bindPanelRaiseOnPointerDown(scene, root, bringToFront);
   const preventContextMenu = (event: Event): void => event.preventDefault();
   scene.game.canvas.addEventListener("contextmenu", preventContextMenu);
 
@@ -350,17 +312,6 @@ export function openEquipmentPanel(
       }
     }
 
-    // 右上圆形 X
-    const cx = px + W - 10;
-    const cy = py + 10;
-    g.fillStyle(0x101010, 1); g.fillCircle(cx, cy, 10);
-    g.lineStyle(2, 0xc8b98a, 1); g.strokeCircle(cx, cy, 10);
-    view.add(scene.add.text(cx, cy, "X", {
-      fontFamily: UI_FONT, fontSize: "12px", color: "#f2e8d6", fontStyle: "bold",
-    }).setOrigin(0.5));
-    const closeZ = scene.add.zone(cx, cy, 26, 26).setInteractive({ useHandCursor: true });
-    closeZ.on("pointerdown", (pt: Phaser.Input.Pointer) => { pt.event.stopPropagation(); destroy(); });
-    view.add(closeZ);
   };
 
   const closeTip = (): void => {
@@ -417,23 +368,15 @@ export function openEquipmentPanel(
     redraw();
   };
 
-  redraw();
-
   // 订阅会话变化：场景内右键血条/蓝条等外部用药后，道具栏数量实时刷新
-  const unsubscribeSession = bindSessionRefresh(redraw, () => destroyed);
-
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    unsubscribeSession();
-    stopRaiseBinding();
+  kit.refreshOnSession(redraw);
+  kit.onCleanup(() => {
     closeTip();
-    root.destroy(true);
     scene.game.canvas.removeEventListener("contextmenu", preventContextMenu);
-  };
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { destroy(); });
-
-  return { destroy, isOpen: () => !destroyed };
+  });
+  redraw();
+  kit.addCloseButton(px + W - 10, py + 10);
+  return { destroy: kit.destroy, isOpen: () => !kit.isDestroyed() };
 }
 
 function instanceTipData(instance: EquipInstance): ItemTipData {

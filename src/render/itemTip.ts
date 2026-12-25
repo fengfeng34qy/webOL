@@ -1,5 +1,6 @@
 /** 道具提示浮层：类型、数据构造与显示组件，人物道具栏 / 召唤兽道具栏共用。 */
 import Phaser from "phaser";
+import { UI_FONT } from "../ui/theme";
 import {
   equipmentById, equipmentDescription, EQUIP_SLOT_NAME,
 } from "../data/equipment";
@@ -10,8 +11,6 @@ import {
 
 /** 内丹道具格解析出的实例信息（由调用方从 session.neidanInstances 按 uid 取） */
 export interface NeidanTipSource { templateId: string; level: number }
-
-const UI_FONT = '"PingFang SC","Microsoft YaHei","Heiti SC","Noto Sans CJK SC",sans-serif';
 
 export interface ItemTipLine {
   text: string;

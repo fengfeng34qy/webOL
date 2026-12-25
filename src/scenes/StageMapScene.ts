@@ -11,12 +11,12 @@ import {
   paintBrightWillow, paintBrightCityWall, paintBrightLanternLine,
 } from "../render/mapArtBright";
 import { showToast } from "../render/toast";
+import { SERIF } from "../ui/theme";
 import { applyCameraViewport, LOGICAL_HEIGHT, LOGICAL_WIDTH, QUALITY_CHANGE_EVENT, setBattleViewport } from "../render/quality";
 import { openCharacterPanelInk, PET_IDLE_CHANGED, type CharacterPanelInkHandle } from "./CharacterPanelInk";
 import { openSettings } from "./SettingsPanel";
 import { equipmentUI } from "../systems/equipmentUI";
 import {
-  SERIF,
   ensureTitleTextures,
   paintSoftVignette,
   spawnFireflies,

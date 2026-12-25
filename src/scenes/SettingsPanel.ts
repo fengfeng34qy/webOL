@@ -2,10 +2,9 @@
 
 import Phaser from "phaser";
 import { audio } from "../audio/AudioManager";
-import { SERIF } from "../render/titleArt";
+import { GOLD, SERIF } from "../ui/theme";
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "../render/quality";
 
-const GOLD = 0xe8d9a0;
 const INK = 0x0a1018;
 
 export interface SettingsPanel {

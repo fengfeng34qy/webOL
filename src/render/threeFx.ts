@@ -9,6 +9,7 @@
  * 所有坐标使用 Phaser 逻辑坐标 960×540，与游戏一致。
  * ============================================================ */
 import * as THREE from "three";
+import { clamp, easeOutCubic, segment } from "../shared/math";
 import { currentDensity, overlayCameraTranslate, QUALITY_CHANGE_EVENT, syncCanvasLayer } from "./quality";
 
 const W = 960;
@@ -24,9 +25,6 @@ const PAL = {
   foam: 0xeafaff,
 };
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-const seg = (t: number, s: number, e: number) => clamp((t - s) / (e - s), 0, 1);
 const rgb = (hex: number): [number, number, number] => [
   ((hex >> 16) & 255) / 255,
   ((hex >> 8) & 255) / 255,
@@ -420,7 +418,7 @@ export class ThreeFxLayer {
       h.life += dt;
       const p = h.life / h.maxLife;
       if (p >= 1) { this.scene.remove(h.sprite); h.sprite.material.dispose(); this.halos.splice(i, 1); continue; }
-      const scale = h.base * (1 + (h.grow - 1) * easeOut(p));
+      const scale = h.base * (1 + (h.grow - 1) * easeOutCubic(p));
       h.sprite.scale.set(scale * 2.6, scale * 2.6, 1);
       h.sprite.material.opacity = h.baseOp * (1 - p);
     }
@@ -428,10 +426,10 @@ export class ThreeFxLayer {
 
   private updateFreeze(t: number): void {
     // 冰冻从施法发动起从脚下向上生长，到 T_IMPACT 长满
-    const rise = easeOut(seg(t, T_FROST_START, T_IMPACT));
-    const fade = t > T_FREEZE_END ? 1 - seg(t, T_FREEZE_END, TOTAL) : 1;
-    const alpha = clamp(seg(t, T_FROST_START, T_FROST_START + 140), 0, 1) * fade;
-    const crack = seg(t, T_IMPACT + 120, T_IMPACT + 620);
+    const rise = easeOutCubic(segment(t, T_FROST_START, T_IMPACT));
+    const fade = t > T_FREEZE_END ? 1 - segment(t, T_FREEZE_END, TOTAL) : 1;
+    const alpha = clamp(segment(t, T_FROST_START, T_FROST_START + 140), 0, 1) * fade;
+    const crack = segment(t, T_IMPACT + 120, T_IMPACT + 620);
     for (const im of this.iceMeshes) {
       const u = im.shell.material as THREE.ShaderMaterial;
       u.uniforms.uAlpha.value = alpha;
@@ -439,7 +437,7 @@ export class ThreeFxLayer {
       u.uniforms.uCrack.value = crack;
       for (const sp of im.spikes) {
         const su = sp.material as THREE.ShaderMaterial;
-        su.uniforms.uGrow.value = easeOut(seg(t, T_FROST_START + 100, T_IMPACT));
+        su.uniforms.uGrow.value = easeOutCubic(segment(t, T_FROST_START + 100, T_IMPACT));
         su.uniforms.uAlpha.value = alpha;
       }
     }
@@ -466,7 +464,7 @@ export class ThreeFxLayer {
     ctx.clearRect(0, 0, W, H);
     const t = Math.min(this.elapsed, TOTAL);
     // 施法者原地结印 + 双圈反向旋转法阵（人物本体由 Phaser 立绘承担，这里只画法阵/手势）
-    const power = t < T_IMPACT ? seg(t, 0, T_CHARGE_END) : 0;
+    const power = t < T_IMPACT ? segment(t, 0, T_CHARGE_END) : 0;
     if (power > 0) this.drawCastPose(ctx, this.caster.x, this.caster.y, power, t);
     // 目标脚下地面结冰圈 + 上涌霜线 + 命中冲击波
     this.drawWaves(ctx, t);
@@ -512,8 +510,8 @@ export class ThreeFxLayer {
     for (const tg of this.targets) {
       const gy = tg.y + 2; // 脚底
       if (t < T_IMPACT) {
-        const p = seg(t, T_FROST_START, T_IMPACT);
-        const gr = 70 - 44 * easeOut(p);
+        const p = segment(t, T_FROST_START, T_IMPACT);
+        const gr = 70 - 44 * easeOutCubic(p);
         const ga = 0.25 + 0.5 * p;
         ctx.beginPath();
         for (let j = 0; j <= 36; j++) {
@@ -538,8 +536,8 @@ export class ThreeFxLayer {
       for (let i = 0; i < 3; i++) {
         const st = T_IMPACT + i * 130;
         if (t < st || t > st + 620) continue;
-        const p = seg(t, st, st + 620);
-        const r = easeOut(p) * 86, a = (1 - p) * 0.7;
+        const p = segment(t, st, st + 620);
+        const r = easeOutCubic(p) * 86, a = (1 - p) * 0.7;
         ctx.beginPath();
         for (let j = 0; j <= 40; j++) {
           const ang = (j / 40) * Math.PI * 2;

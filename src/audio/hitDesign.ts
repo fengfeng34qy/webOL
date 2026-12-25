@@ -9,6 +9,7 @@
  */
 
 import { combatSample, type CombatSampleKey } from "./combatSamples";
+import { clamp } from "../shared/math";
 import { noise, tone } from "./synth";
 
 export type HitMaterial = "flesh" | "armor" | "blade" | "stone" | "wood" | "spirit";
@@ -45,7 +46,6 @@ const FLESH_HEAVY: CombatSampleKey[] = ["hit_heavy_02", "hit_heavy_03"];
 const BLUNT: CombatSampleKey[] = ["hit_blunt_01", "hit_blunt_02", "hit_blunt_03"];
 const METAL: CombatSampleKey[] = ["hit_metal_01", "hit_metal_02", "hit_metal_03"];
 
-const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 const rand = (lo: number, hi: number): number => lo + Math.random() * (hi - lo);
 const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 

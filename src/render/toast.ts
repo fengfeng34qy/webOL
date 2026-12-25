@@ -23,7 +23,7 @@
  * ============================================================ */
 
 import Phaser from "phaser";
-import { SERIF } from "./titleArt";
+import { SERIF } from "../ui/theme";
 
 export interface ToastOptions {
   y?: number;

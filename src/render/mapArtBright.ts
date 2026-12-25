@@ -3,6 +3,7 @@
 import Phaser from "phaser";
 import { MAP } from "./mapArt";
 import { canvasTexture } from "./quality";
+import { seededRng } from "../shared/random";
 
 const KEY = { paperBright: "m_paper_bright", sun: "m_sun", cloud: "m_cloud_bright" } as const;
 
@@ -22,16 +23,6 @@ function quadPoints(
   return pts;
 }
 
-function rnd(seed: number): () => number {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 /** 明亮纸面：晴空渐变 + 暖阳 + 柔云 + 草地 + 花草点缀 */
 export function ensureBrightMapTextures(scene: Phaser.Scene): void {
@@ -53,9 +44,9 @@ export function ensureBrightMapTextures(scene: Phaser.Scene): void {
     ctx.fillRect(0, 0, w, h);
 
     // 草地：起伏圆润的绿坡
-    const rand = rnd(2026);
+    const rand = seededRng(2026);
     const drawHill = (baseY: number, amp: number, color: string, seed: number): void => {
-      const r = rnd(seed);
+      const r = seededRng(seed);
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.moveTo(0, h);
@@ -139,7 +130,7 @@ export function paintBrightRidge(
   g: Phaser.GameObjects.Graphics, w: number,
   baseY: number, amp: number, color: number, seed: number, rimColor?: number,
 ): void {
-  const r = rnd(seed);
+  const r = seededRng(seed);
   const pts: Phaser.Math.Vector2[] = [];
   for (let x = 0; x <= w; x += 18) {
     const y = baseY - Math.abs(Math.sin(x * 0.005 + seed) * amp) * 0.7

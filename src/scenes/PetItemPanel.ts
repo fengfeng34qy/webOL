@@ -11,19 +11,11 @@ import { neidanById } from "../data/neidans";
 import { unitTexKey } from "../render/standee";
 import { showToast } from "../render/toast";
 import { LOGICAL_HEIGHT, LOGICAL_WIDTH } from "../render/quality";
-import { bindPanelRaiseOnPointerDown, raisePanel } from "./panelOrder";
 import { buildItemTipData, createItemTip } from "../render/itemTip";
 import { drawNeidanPill } from "../render/itemIcon";
-import { bindSessionRefresh } from "./panelLifecycle";
+import { CELL_BG, CELL_EDGE, FRAME_BROWN, INK_TEXT as INK, PARCH, PARCH_D, UI_FONT } from "../ui/theme";
+import { createPanel } from "../ui/panelKit";
 
-const UI_FONT = '"PingFang SC","Microsoft YaHei","Heiti SC","Noto Sans CJK SC",sans-serif';
-const PANEL_SCALE = 0.82;
-const INK = "#3a2a18";
-const PARCH = 0xd9c9a3;
-const PARCH_D = 0xc4b189;
-const FRAME_BROWN = 0x6b4a2a;
-const CELL_BG = 0x1c1c1c;
-const CELL_EDGE = 0x8a7a5a;
 
 export interface PetItemPanelHandle {
   destroy(): void;
@@ -43,11 +35,13 @@ export function openPetItemPanel(
   const px = Math.max(8, Math.min(LOGICAL_WIDTH - W - 8, anchorPx + 388)); // 紧挨召唤兽面板右侧（面板宽380）
   const py = Math.round((LOGICAL_HEIGHT - H) / 2);
 
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE).setDepth(depth);
-  let panelDepth = raisePanel(root);
+  let panelDepth = 0;
+  const kit = createPanel({
+    scene, px, py, w: W, h: H, depth,
+    onRaise: (d) => { panelDepth = d; tipCtrl.setDepth(d); },
+  });
+  panelDepth = kit.getDepth();
+  const root = kit.root;
   const bg = scene.add.graphics();
   root.add(bg);
   const drawFrame = (): void => {
@@ -81,10 +75,7 @@ export function openPetItemPanel(
 
   const view = scene.add.container(0, 0);
   root.add(view);
-  let destroyed = false;
   const tipCtrl = createItemTip(scene, () => panelDepth);
-  const bringToFront = (): void => { panelDepth = raisePanel(root); tipCtrl.setDepth(panelDepth); };
-  const stopRaiseBinding = bindPanelRaiseOnPointerDown(scene, root, bringToFront);
   const preventContextMenu = (e: Event): void => e.preventDefault();
   scene.game.canvas.addEventListener("contextmenu", preventContextMenu);
 
@@ -201,32 +192,15 @@ export function openPetItemPanel(
       view.add(z);
     }
 
-    // 右上圆形 X
-    const cx = px + W - 10, cy = py + 19;
-    g.fillStyle(0x101010, 1); g.fillCircle(cx, cy, 10);
-    g.lineStyle(2, 0xc8b98a, 1); g.strokeCircle(cx, cy, 10);
-    view.add(scene.add.text(cx, cy, "X", {
-      fontFamily: UI_FONT, fontSize: "12px", color: "#f2e8d6", fontStyle: "bold",
-    }).setOrigin(0.5));
-    const closeZ = scene.add.zone(cx, cy, 26, 26).setInteractive({ useHandCursor: true });
-    closeZ.on("pointerdown", (pt: Phaser.Input.Pointer) => { pt.event.stopPropagation(); destroy(); });
-    view.add(closeZ);
   };
 
   // 会话变化时刷新（服用后 sessionService.notifyChanged）
-  const unsubscribe = bindSessionRefresh(() => { tipCtrl.hide(); redraw(); }, () => destroyed);
-  redraw();
-
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    unsubscribe();
+  kit.refreshOnSession(() => { tipCtrl.hide(); redraw(); });
+  kit.onCleanup(() => {
     tipCtrl.destroy();
-    stopRaiseBinding();
     scene.game.canvas.removeEventListener("contextmenu", preventContextMenu);
-    scene.events.off(Phaser.Scenes.Events.SHUTDOWN, destroy);
-    root.destroy(true);
-  };
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, destroy);
-  return { destroy, setDepth: (d: number) => root.setDepth(d) };
+  });
+  redraw();
+  kit.addCloseButton(px + W - 10, py + 19);
+  return { destroy: kit.destroy, setDepth: (d: number) => root.setDepth(d) };
 }

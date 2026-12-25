@@ -1,12 +1,8 @@
 /** 召唤兽选择列表：无参战召唤兽时，右键内丹道具弹出此列表，选中后再打开其召唤兽道具栏。 */
 import Phaser from "phaser";
-import { SERIF } from "../render/titleArt";
-import { bindPanelRaiseOnPointerDown, raisePanel } from "./panelOrder";
+import { createPanel } from "../ui/panelKit";
+import { SERIF, TEXT_GOLD, TEXT_LIGHT } from "../ui/theme";
 import type { GameSessionState } from "../state/session";
-
-const GOLD = "#e8c868";
-const WHITE = "#f2e8d6";
-const PANEL_SCALE = 0.82;
 
 export interface PetPickerPanelHandle {
   destroy(): void;
@@ -28,29 +24,17 @@ export function openPetPickerPanel(
   const px = Math.max(8, Math.min(960 - W - 8, anchorPx));
   const py = Math.max(8, Math.min(540 - H - 8, Math.round((540 - H) / 2)));
 
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE).setDepth(depth);
-  const bringToFront = (): void => { raisePanel(root); };
-  const stopRaiseBinding = bindPanelRaiseOnPointerDown(scene, root, bringToFront);
-
+  const kit = createPanel({ scene, px, py, w: W, h: H, depth });
+  const root = kit.root;
   const g = scene.add.graphics();
   root.add(g);
   g.fillStyle(0x2a1c14, 0.97); g.fillRoundedRect(px, py, W, H, 6);
   g.lineStyle(2, 0x8e2f1f, 1); g.strokeRoundedRect(px, py, W, H, 6);
   g.fillStyle(0x8e2f1f, 0.95); g.fillRect(px + 5, py + 5, W - 10, 26);
   root.add(scene.add.text(px + W / 2, py + 18, "选择召唤兽", {
-    fontFamily: SERIF, fontSize: "15px", color: GOLD, fontStyle: "bold",
+    fontFamily: SERIF, fontSize: "15px", color: TEXT_GOLD, fontStyle: "bold",
   }).setOrigin(0.5));
-
-  // 右上 X
-  const cx = px + W - 12, cy = py + 18;
-  g.fillStyle(0x101010, 1); g.fillCircle(cx, cy, 10);
-  g.lineStyle(2, 0xc8b98a, 1); g.strokeCircle(cx, cy, 10);
-  root.add(scene.add.text(cx, cy, "X", {
-    fontFamily: SERIF, fontSize: "12px", color: WHITE, fontStyle: "bold",
-  }).setOrigin(0.5));
+  kit.addCloseButton(px + W - 12, py + 18);
 
   const listY = py + 42;
   if (!pets.length) {
@@ -65,7 +49,7 @@ export function openPetPickerPanel(
     const ndCount = p.neidans?.length ?? 0;
     root.add(scene.add.text(px + 20, y + (rowH - 4) / 2,
       `${p.name?.trim() || p.unitId}　Lv.${p.level}${p.idle ? "（待机）" : "（参战）"}　内丹${ndCount}`, {
-        fontFamily: SERIF, fontSize: "12px", color: WHITE,
+        fontFamily: SERIF, fontSize: "12px", color: TEXT_LIGHT,
       }).setOrigin(0, 0.5));
     const z = scene.add.zone(px + W / 2, y + (rowH - 4) / 2, W - 24, rowH - 4)
       .setInteractive({ useHandCursor: true });
@@ -73,22 +57,10 @@ export function openPetPickerPanel(
       pt.event.stopPropagation();
       if (!pt.leftButtonDown()) return;
       onPick(p.unitId);
-      destroy();
+      kit.destroy();
     });
     root.add(z);
   });
-
-  let destroyed = false;
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    stopRaiseBinding();
-    scene.events.off(Phaser.Scenes.Events.SHUTDOWN, destroy);
-    root.destroy(true);
-  };
-  const closeZ = scene.add.zone(cx, cy, 26, 26).setInteractive({ useHandCursor: true });
-  root.add(closeZ);
-  closeZ.on("pointerdown", (pt: Phaser.Input.Pointer) => { pt.event.stopPropagation(); destroy(); });
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, destroy);
-  return { destroy, setDepth: (d: number) => root.setDepth(d) };
+  kit.bringCloseToTop();
+  return { destroy: kit.destroy, setDepth: (d: number) => root.setDepth(d) };
 }

@@ -14,11 +14,9 @@
 import Phaser from "phaser";
 import type { Resistances, ElementDistribution } from "../data/units";
 import type { SpellPowerBySchool } from "../data/equip/types";
-import { SERIF } from "../render/titleArt";
-import { bindPanelRaiseOnPointerDown, raisePanel } from "./panelOrder";
+import { SERIF, TEXT_GOLD as GOLD, TEXT_LIGHT as WHITE } from "../ui/theme";
+import { createPanel } from "../ui/panelKit";
 
-const GOLD = "#e8c868";
-const WHITE = "#f2e8d6";
 const TEAL = 0x3a5a52;
 
 /** 抗性面板整体缩放（保持布局比例不变，仅等比缩小） */
@@ -51,12 +49,8 @@ export function openHeroResistancePanel(
   const px = anchorVisualLeft - 8 - W * (1 + PANEL_SCALE) / 2;
   const py = spellPowerBySchool ? 3 : Math.round((540 - H) / 2);
 
-  // 等比缩小：root 位置设为中心×(1-scale)，保持面板视觉中心不变
-  const root = scene.add.container(
-    (px + W / 2) * (1 - PANEL_SCALE),
-    (py + H / 2) * (1 - PANEL_SCALE),
-  ).setScale(PANEL_SCALE).setDepth(depth);
-  const stopRaiseBinding = bindPanelRaiseOnPointerDown(scene, root, () => { raisePanel(root); });
+  const kit = createPanel({ scene, px, py, w: W, h: H, depth });
+  const root = kit.root;
   const raiseZone = scene.add.zone(px + W / 2, py + H / 2, W, H)
     .setInteractive({ useHandCursor: true });
   raiseZone.on("pointerdown", (pointer: Phaser.Input.Pointer) => { pointer.event.stopPropagation(); });
@@ -155,29 +149,7 @@ export function openHeroResistancePanel(
     });
   }
 
-  // 右上叉号：唯一关闭入口
-  const closeX = px + W - 16;
-  const closeY = py + 18;
-  const closeText = scene.add.text(closeX, closeY, "✕", {
-    fontFamily: SERIF, fontSize: "16px", color: GOLD,
-  }).setOrigin(0.5);
-  const closeZone = scene.add.zone(closeX, closeY, 26, 26).setInteractive({ useHandCursor: true });
-  root.add(closeText);
-  root.add(closeZone);
-
-  let destroyed = false;
-  const onShutdown = (): void => { destroy(); };
-  const destroy = (): void => {
-    if (destroyed) return;
-    destroyed = true;
-    stopRaiseBinding();
-    scene.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-    root.destroy(true);
-  };
-  closeZone.on("pointerdown", (p: Phaser.Input.Pointer) => {
-    p.event.stopPropagation();
-    destroy();
-  });
-  scene.events.on(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-  return { destroy, setDepth: (depth: number) => root.setDepth(depth) };
+  // 右上叉号：唯一关闭入口（无底 ✕）
+  kit.addCloseButton(px + W - 16, py + 18, "glyph", { fontSize: "16px", hitSize: 26 });
+  return { destroy: kit.destroy, setDepth: (d: number) => root.setDepth(d) };
 }

@@ -6,6 +6,7 @@
  */
 
 import { combatSample, type CombatSampleKey } from "./combatSamples";
+import { clamp } from "../shared/math";
 import { impactSfx, type HitMaterial, type ImpactOpts } from "./hitDesign";
 import { noise, tone } from "./synth";
 
@@ -48,7 +49,6 @@ export function materialForUnit(defId: string): HitMaterial {
   }
 }
 
-const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 const rand = (lo: number, hi: number): number => lo + Math.random() * (hi - lo);
 const pick = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
 

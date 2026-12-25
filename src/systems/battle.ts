@@ -8,6 +8,7 @@ import {
   type ClassId, type Element, type Race, type AttributePoints, type Resistances,
   type ElementDistribution,
 } from "../data/units";
+import { clamp } from "../shared/math";
 import { loadoutBonuses, type EquippedMap } from "../data/equipment";
 import {
   SKILLS, initialSpellMasteryForUnit, isSpellForUnit,
@@ -545,7 +546,6 @@ interface DamageResult {
   advantage: boolean;
 }
 
-const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
 function spellResistance(
   target: UnitRuntime,

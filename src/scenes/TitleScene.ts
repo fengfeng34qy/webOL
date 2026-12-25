@@ -11,9 +11,9 @@ import {
   type HeroRace,
 } from "../data/units";
 import { unitTexKey, unitAvatarKey } from "../render/standee";
+import { SERIF } from "../ui/theme";
 import { spellCategorySummary } from "../data/skills";
 import {
-  SERIF,
   ensureTitleTextures,
   makeSeal,
   paintCloudSea,
