@@ -1,0 +1,699 @@
+{
+  "meta": {
+    "character": "女仙",
+    "source_image": "base/nvxian_full.png",
+    "original_canvas": {
+      "width": 1280,
+      "height": 1920
+    },
+    "intended_use": "LoongBones / DragonBones 骨骼动画（可直接拖动绑骨、可导入骨架数据）",
+    "method": "按真实关节分段；可见像素唯一归属、原位原色；关节双向余量与隐藏部分按结构/局部材质补成实心连续内容；飘带为一条连续带+一条骨骼链网格",
+    "generator": "scripts/build_nvxian_rig.py",
+    "motion_test": "scripts/test_nvxian_rig_motion.py",
+    "coordinate_note": "positions / pivots / bind_px 均为原图像素坐标(左上原点)；ske.json 为 DragonBones 坐标(y 向上)，原点 (640,960)"
+  },
+  "design": {
+    "part_count": 27,
+    "bone_count": 39,
+    "slot_z_order": [
+      "hair_back_0",
+      "hair_back_1",
+      "hair_back_2",
+      "ribbon_back",
+      "skirt_back",
+      "skirt_L",
+      "skirt_R",
+      "thigh_L",
+      "shin_L",
+      "foot_L",
+      "skirt_front",
+      "torso",
+      "upperarm_L",
+      "upperarm_R",
+      "forearm_L",
+      "forearm_R",
+      "sleeve_up_L",
+      "sleeve_up_R",
+      "sleeve_lo_L",
+      "sleeve_lo_R",
+      "ribbon_front",
+      "hand_L",
+      "hand_R",
+      "head",
+      "hair_front",
+      "crown",
+      "sword"
+    ],
+    "joint_overlap_px": "段两端沿骨轴各约 60–70px，端帽成圆盘，相邻段互叠",
+    "rule": "一件一骨一 slot，pivot 即关节；实体肢体在后、白纱袖覆于其上、手与飘带前穿段更前"
+  },
+  "verify": {
+    "visible_only_recompose": "alpha / RGB 差异 0 像素（逐像素还原原图）",
+    "rig_recompose": "含关节余量叠回与原图目视一致；差异集中在半透明纱与余量叠加处，无残影灰块",
+    "official_parser": "LoongBones 官方 ObjectDataParser 解析通过：version 5.5 / 39 骨 / 27 slot / idle / 2 个内嵌 mesh display",
+    "browser": "按骨架播放 idle 多关键帧，部件配合连贯，飘带随链摆动且不断裂",
+    "motion": {
+      "挥剑抬臂": {
+        "gap_reduction": 0.3923,
+        "seam_pixels_recovered": 49556,
+        "holes_without_overlap": 126301,
+        "holes_with_overlap": 76754
+      },
+      "侧身回望": {
+        "gap_reduction": 0.5418,
+        "seam_pixels_recovered": 65315,
+        "holes_without_overlap": 120515,
+        "holes_with_overlap": 55223
+      },
+      "施法展袖": {
+        "gap_reduction": 0.4603,
+        "seam_pixels_recovered": 70064,
+        "holes_without_overlap": 152111,
+        "holes_with_overlap": 82095
+      }
+    }
+  },
+  "parts": [
+    {
+      "id": "hair_back_0",
+      "name_cn": "后发根束",
+      "file": "parts/hair_back_0.png",
+      "layer": 0,
+      "bone": "hair_b0",
+      "pivot_px": [
+        720,
+        350
+      ],
+      "crop_px": [
+        658,
+        288,
+        206,
+        335
+      ],
+      "material": "dark",
+      "visible_px": 1902,
+      "joint_overlap_px": 27634,
+      "note": "发髻根部，随头摆动"
+    },
+    {
+      "id": "hair_back_1",
+      "name_cn": "后发中段",
+      "file": "parts/hair_back_1.png",
+      "layer": 1,
+      "bone": "hair_b1",
+      "pivot_px": [
+        800,
+        560
+      ],
+      "crop_px": [
+        732,
+        492,
+        221,
+        354
+      ],
+      "material": "dark",
+      "visible_px": 7476,
+      "joint_overlap_px": 28490,
+      "note": "后发第二节"
+    },
+    {
+      "id": "hair_back_2",
+      "name_cn": "后发发梢",
+      "file": "parts/hair_back_2.png",
+      "layer": 2,
+      "bone": "hair_b2",
+      "pivot_px": [
+        890,
+        780
+      ],
+      "crop_px": [
+        821,
+        711,
+        255,
+        249
+      ],
+      "material": "dark",
+      "visible_px": 7901,
+      "joint_overlap_px": 9325,
+      "note": "后发末节，可单独摆动"
+    },
+    {
+      "id": "ribbon_back",
+      "name_cn": "飘带后环段",
+      "file": "parts/ribbon_back.png",
+      "layer": 3,
+      "bone": "ribbon_00",
+      "pivot_px": [
+        420,
+        470
+      ],
+      "crop_px": [
+        434,
+        393,
+        667,
+        250
+      ],
+      "material": "ribbon_white",
+      "visible_px": 34104,
+      "joint_overlap_px": 32896,
+      "note": "整条披帛的后半长段：左肩后 -> 绕头后上环 -> 右肩。与前段共享同一网格与骨骼链"
+    },
+    {
+      "id": "skirt_back",
+      "name_cn": "裙后片",
+      "file": "parts/skirt_back.png",
+      "layer": 4,
+      "bone": "skirt_back",
+      "pivot_px": [
+        670,
+        880
+      ],
+      "crop_px": [
+        248,
+        784,
+        871,
+        946
+      ],
+      "material": null,
+      "visible_px": 194452,
+      "joint_overlap_px": 355846,
+      "note": "最底层裙面，承接两侧摆片的余量"
+    },
+    {
+      "id": "skirt_L",
+      "name_cn": "裙左摆片",
+      "file": "parts/skirt_L.png",
+      "layer": 5,
+      "bone": "skirt_L",
+      "pivot_px": [
+        560,
+        900
+      ],
+      "crop_px": [
+        238,
+        840,
+        403,
+        817
+      ],
+      "material": "blue",
+      "visible_px": 80693,
+      "joint_overlap_px": 68656,
+      "note": "蓝紫左裙片，可绕腰外摆"
+    },
+    {
+      "id": "skirt_R",
+      "name_cn": "裙右摆片",
+      "file": "parts/skirt_R.png",
+      "layer": 6,
+      "bone": "skirt_R",
+      "pivot_px": [
+        790,
+        900
+      ],
+      "crop_px": [
+        680,
+        840,
+        449,
+        864
+      ],
+      "material": "blue",
+      "visible_px": 107428,
+      "joint_overlap_px": 99166,
+      "note": "蓝紫右裙片，含右侧大裙摆"
+    },
+    {
+      "id": "thigh_L",
+      "name_cn": "右大腿",
+      "file": "parts/thigh_L.png",
+      "layer": 7,
+      "bone": "thigh_L",
+      "pivot_px": [
+        625,
+        1270
+      ],
+      "crop_px": [
+        581,
+        1212,
+        88,
+        246
+      ],
+      "material": "skin",
+      "visible_px": 8150,
+      "joint_overlap_px": 12182,
+      "note": "裙下露出的前伸腿上段"
+    },
+    {
+      "id": "shin_L",
+      "name_cn": "右小腿",
+      "file": "parts/shin_L.png",
+      "layer": 8,
+      "bone": "shin_L",
+      "pivot_px": [
+        625,
+        1400
+      ],
+      "crop_px": [
+        585,
+        1343,
+        80,
+        334
+      ],
+      "material": "skin",
+      "visible_px": 15377,
+      "joint_overlap_px": 7621,
+      "note": "小腿，含金踝环"
+    },
+    {
+      "id": "foot_L",
+      "name_cn": "绣鞋",
+      "file": "parts/foot_L.png",
+      "layer": 9,
+      "bone": "foot_L",
+      "pivot_px": [
+        620,
+        1620
+      ],
+      "crop_px": [
+        574,
+        1579,
+        80,
+        235
+      ],
+      "material": null,
+      "visible_px": 15193,
+      "joint_overlap_px": 667,
+      "note": "金绣鞋，脚踝为旋转中心"
+    },
+    {
+      "id": "skirt_front",
+      "name_cn": "前中白裙片",
+      "file": "parts/skirt_front.png",
+      "layer": 10,
+      "bone": "skirt_front",
+      "pivot_px": [
+        670,
+        900
+      ],
+      "crop_px": [
+        530,
+        860,
+        281,
+        610
+      ],
+      "material": "gauze",
+      "visible_px": 44292,
+      "joint_overlap_px": 91740,
+      "note": "白色前中裙片，独立摆动不牵动外裙"
+    },
+    {
+      "id": "torso",
+      "name_cn": "胸衣腰封",
+      "file": "parts/torso.png",
+      "layer": 11,
+      "bone": "spine",
+      "pivot_px": [
+        670,
+        620
+      ],
+      "crop_px": [
+        535,
+        513,
+        295,
+        338
+      ],
+      "material": null,
+      "visible_px": 65503,
+      "joint_overlap_px": 17127,
+      "note": "承接头颈与双臂，含金绣腰封与流苏"
+    },
+    {
+      "id": "upperarm_L",
+      "name_cn": "右上臂",
+      "file": "parts/upperarm_L.png",
+      "layer": 12,
+      "bone": "upperarm_L",
+      "pivot_px": [
+        600,
+        580
+      ],
+      "crop_px": [
+        428,
+        511,
+        226,
+        352
+      ],
+      "material": "skin",
+      "visible_px": 6478,
+      "joint_overlap_px": 17655,
+      "note": "画面左、人物右臂上段；被袖遮住的段已补成完整手臂"
+    },
+    {
+      "id": "upperarm_R",
+      "name_cn": "左上臂",
+      "file": "parts/upperarm_R.png",
+      "layer": 13,
+      "bone": "upperarm_R",
+      "pivot_px": [
+        795,
+        580
+      ],
+      "crop_px": [
+        754,
+        519,
+        123,
+        381
+      ],
+      "material": "skin",
+      "visible_px": 2705,
+      "joint_overlap_px": 21305,
+      "note": "画面右、人物左臂上段"
+    },
+    {
+      "id": "forearm_L",
+      "name_cn": "右前臂",
+      "file": "parts/forearm_L.png",
+      "layer": 14,
+      "bone": "forearm_L",
+      "pivot_px": [
+        480,
+        800
+      ],
+      "crop_px": [
+        390,
+        742,
+        156,
+        189
+      ],
+      "material": "skin",
+      "visible_px": 4899,
+      "joint_overlap_px": 5264,
+      "note": "含腕部金镯"
+    },
+    {
+      "id": "forearm_R",
+      "name_cn": "左前臂",
+      "file": "parts/forearm_R.png",
+      "layer": 15,
+      "bone": "forearm_R",
+      "pivot_px": [
+        840,
+        840
+      ],
+      "crop_px": [
+        775,
+        782,
+        108,
+        190
+      ],
+      "material": "skin",
+      "visible_px": 795,
+      "joint_overlap_px": 9511,
+      "note": "含腕部金镯"
+    },
+    {
+      "id": "sleeve_up_L",
+      "name_cn": "左广袖上段",
+      "file": "parts/sleeve_up_L.png",
+      "layer": 16,
+      "bone": "upperarm_L",
+      "pivot_px": [
+        600,
+        580
+      ],
+      "crop_px": [
+        410,
+        445,
+        211,
+        340
+      ],
+      "material": "gauze",
+      "visible_px": 19669,
+      "joint_overlap_px": 5656,
+      "note": "画面左白纱袖上段，可随上臂抬落"
+    },
+    {
+      "id": "sleeve_up_R",
+      "name_cn": "右广袖上段",
+      "file": "parts/sleeve_up_R.png",
+      "layer": 17,
+      "bone": "upperarm_R",
+      "pivot_px": [
+        795,
+        580
+      ],
+      "crop_px": [
+        784,
+        496,
+        295,
+        375
+      ],
+      "material": "gauze",
+      "visible_px": 17646,
+      "joint_overlap_px": 11475,
+      "note": "画面右白纱袖上段"
+    },
+    {
+      "id": "sleeve_lo_L",
+      "name_cn": "左袖摆",
+      "file": "parts/sleeve_lo_L.png",
+      "layer": 18,
+      "bone": "forearm_L",
+      "pivot_px": [
+        480,
+        800
+      ],
+      "crop_px": [
+        391,
+        720,
+        106,
+        130
+      ],
+      "material": "gauze",
+      "visible_px": 2907,
+      "joint_overlap_px": 678,
+      "note": "左袖下垂摆片"
+    },
+    {
+      "id": "sleeve_lo_R",
+      "name_cn": "右袖摆",
+      "file": "parts/sleeve_lo_R.png",
+      "layer": 19,
+      "bone": "forearm_R",
+      "pivot_px": [
+        840,
+        840
+      ],
+      "crop_px": [
+        860,
+        727,
+        234,
+        414
+      ],
+      "material": "gauze",
+      "visible_px": 10219,
+      "joint_overlap_px": 26214,
+      "note": "右袖大幅下垂摆片"
+    },
+    {
+      "id": "ribbon_front",
+      "name_cn": "飘带前穿段",
+      "file": "parts/ribbon_front.png",
+      "layer": 20,
+      "bone": "ribbon_00",
+      "pivot_px": [
+        760,
+        632
+      ],
+      "crop_px": [
+        159,
+        606,
+        1093,
+        1051
+      ],
+      "material": "ribbon_white",
+      "visible_px": 131709,
+      "joint_overlap_px": 81871,
+      "note": "从右肩前沿右斜带、右下大回环、腰前横带到左下回环的连续长段"
+    },
+    {
+      "id": "hand_L",
+      "name_cn": "右手（持剑）",
+      "file": "parts/hand_L.png",
+      "layer": 21,
+      "bone": "hand_L",
+      "pivot_px": [
+        415,
+        875
+      ],
+      "crop_px": [
+        358,
+        833,
+        92,
+        158
+      ],
+      "material": "skin",
+      "visible_px": 792,
+      "joint_overlap_px": 5331,
+      "note": "握剑手，末端挂 sword 骨"
+    },
+    {
+      "id": "hand_R",
+      "name_cn": "左手",
+      "file": "parts/hand_R.png",
+      "layer": 22,
+      "bone": "hand_R",
+      "pivot_px": [
+        815,
+        915
+      ],
+      "crop_px": [
+        788,
+        878,
+        54,
+        189
+      ],
+      "material": "skin",
+      "visible_px": 5296,
+      "joint_overlap_px": 3408,
+      "note": "垂下的左手与五指"
+    },
+    {
+      "id": "head",
+      "name_cn": "脸与颈",
+      "file": "parts/head.png",
+      "layer": 23,
+      "bone": "head",
+      "pivot_px": [
+        670,
+        430
+      ],
+      "crop_px": [
+        595,
+        326,
+        152,
+        234
+      ],
+      "material": "skin",
+      "visible_px": 14800,
+      "joint_overlap_px": 12594,
+      "note": "颈部下端为头部旋转中心附近；耳坠同层"
+    },
+    {
+      "id": "hair_front",
+      "name_cn": "额发与鬓发",
+      "file": "parts/hair_front.png",
+      "layer": 24,
+      "bone": "hair_front",
+      "pivot_px": [
+        660,
+        340
+      ],
+      "crop_px": [
+        582,
+        260,
+        186,
+        511
+      ],
+      "material": "dark",
+      "visible_px": 24049,
+      "joint_overlap_px": 16745,
+      "note": "发髻、刘海、两鬓与胸前两缕长发"
+    },
+    {
+      "id": "crown",
+      "name_cn": "金冠额坠",
+      "file": "parts/crown.png",
+      "layer": 25,
+      "bone": "crown",
+      "pivot_px": [
+        680,
+        280
+      ],
+      "crop_px": [
+        575,
+        173,
+        225,
+        165
+      ],
+      "material": "gold",
+      "visible_px": 9462,
+      "joint_overlap_px": 7326,
+      "note": "跟随 head 摆动"
+    },
+    {
+      "id": "sword",
+      "name_cn": "长剑",
+      "file": "parts/sword.png",
+      "layer": 26,
+      "bone": "sword",
+      "pivot_px": [
+        370,
+        960
+      ],
+      "crop_px": [
+        29,
+        818,
+        456,
+        638
+      ],
+      "material": null,
+      "visible_px": 26837,
+      "joint_overlap_px": 2335,
+      "note": "整条剑挂 hand_L 子骨，挥剑时随腕转"
+    }
+  ],
+  "ribbon": {
+    "full_image": "parts/ribbon.png（= rig/ribbon_full.png，一张完整连续带子）",
+    "mesh": {
+      "vertices": 1263,
+      "triangles": 1680,
+      "segments": {
+        "ribbon_back": {
+          "vertices": 423,
+          "triangles": 560
+        },
+        "ribbon_front": {
+          "vertices": 843,
+          "triangles": 1120
+        }
+      }
+    },
+    "chain": [
+      "ribbon_00",
+      "ribbon_01",
+      "ribbon_02",
+      "ribbon_03",
+      "ribbon_04",
+      "ribbon_05",
+      "ribbon_06",
+      "ribbon_07",
+      "ribbon_08",
+      "ribbon_09",
+      "ribbon_10",
+      "ribbon_11",
+      "ribbon_12",
+      "ribbon_13"
+    ],
+    "split": 140,
+    "note": "ribbon_back / ribbon_front 是同一条带的两个连续长段，共享同一网格顶点与骨骼链，接缝顶点权重一致；用于表达原图前后穿插，不是切块"
+  },
+  "outputs": {
+    "parts": "parts/*.png —— 27 件裁紧部件 + 一张完整飘带",
+    "skeleton": "rig/nvxian_ske.json —— DragonBones 5.5 骨架（含 idle 动画与飘带 mesh 权重）",
+    "atlas": "rig/nvxian_tex.json + rig/nvxian_tex.png —— 4096×4096 图集 / 28 张子图",
+    "rig": "rig/rig.json —— 骨骼树、连接关系、层级与余量说明",
+    "positions": "positions.json —— 裁切框 / pivot / 绑定骨 / draw_order",
+    "mesh": "rig/ribbon_mesh.json —— 飘带两段 mesh 原始定义",
+    "visuals": [
+      "base/parts_overview.png",
+      "rig/joint_map.png",
+      "rig/static_compare.png",
+      "rig/static_check.png",
+      "rig/motion_test.png"
+    ],
+    "reports": [
+      "rig/split_stats.json",
+      "rig/motion_report.json"
+    ]
+  }
+}

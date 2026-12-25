@@ -1,0 +1,78 @@
+{
+  "arm_l": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 76px",
+      "肩头收口"
+    ]
+  },
+  "arm_r": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 7754px",
+      "肩头收口"
+    ]
+  },
+  "crown": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 481px"
+    ]
+  },
+  "hair": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 5px"
+    ]
+  },
+  "head": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 2501px"
+    ]
+  },
+  "leg_front": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 1634px",
+      "腿部向上延伸 28123px"
+    ]
+  },
+  "ribbon": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 121px",
+      "飘带断口接续 7146px"
+    ]
+  },
+  "skirt": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 4660px"
+    ]
+  },
+  "sleeve_l": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 224px"
+    ]
+  },
+  "sleeve_r": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 327px"
+    ]
+  },
+  "sword": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 2518px"
+    ]
+  },
+  "torso": {
+    "changed": true,
+    "steps": [
+      "白底残留净化 235px"
+    ]
+  }
+}

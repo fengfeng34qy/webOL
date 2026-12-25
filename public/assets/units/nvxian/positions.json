@@ -1,0 +1,344 @@
+{
+  "canvas": [
+    1280,
+    1920
+  ],
+  "draw_order": [
+    "hair_back_0",
+    "hair_back_1",
+    "hair_back_2",
+    "ribbon_back",
+    "skirt_back",
+    "skirt_L",
+    "skirt_R",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "skirt_front",
+    "torso",
+    "upperarm_L",
+    "upperarm_R",
+    "forearm_L",
+    "forearm_R",
+    "sleeve_up_L",
+    "sleeve_up_R",
+    "sleeve_lo_L",
+    "sleeve_lo_R",
+    "ribbon_front",
+    "hand_L",
+    "hand_R",
+    "head",
+    "hair_front",
+    "crown",
+    "sword"
+  ],
+  "parts": {
+    "hair_back_0": [
+      658,
+      288,
+      206,
+      335
+    ],
+    "hair_back_1": [
+      732,
+      492,
+      221,
+      354
+    ],
+    "hair_back_2": [
+      821,
+      711,
+      255,
+      249
+    ],
+    "ribbon_back": [
+      434,
+      393,
+      667,
+      250
+    ],
+    "skirt_back": [
+      248,
+      784,
+      871,
+      946
+    ],
+    "skirt_L": [
+      238,
+      840,
+      403,
+      817
+    ],
+    "skirt_R": [
+      680,
+      840,
+      449,
+      864
+    ],
+    "thigh_L": [
+      581,
+      1212,
+      88,
+      246
+    ],
+    "shin_L": [
+      585,
+      1343,
+      80,
+      334
+    ],
+    "foot_L": [
+      574,
+      1579,
+      80,
+      235
+    ],
+    "skirt_front": [
+      530,
+      860,
+      281,
+      610
+    ],
+    "torso": [
+      535,
+      513,
+      295,
+      338
+    ],
+    "upperarm_L": [
+      428,
+      511,
+      226,
+      352
+    ],
+    "upperarm_R": [
+      754,
+      519,
+      123,
+      381
+    ],
+    "forearm_L": [
+      390,
+      742,
+      156,
+      189
+    ],
+    "forearm_R": [
+      775,
+      782,
+      108,
+      190
+    ],
+    "sleeve_up_L": [
+      410,
+      445,
+      211,
+      340
+    ],
+    "sleeve_up_R": [
+      784,
+      496,
+      295,
+      375
+    ],
+    "sleeve_lo_L": [
+      391,
+      720,
+      106,
+      130
+    ],
+    "sleeve_lo_R": [
+      860,
+      727,
+      234,
+      414
+    ],
+    "ribbon_front": [
+      159,
+      606,
+      1093,
+      1051
+    ],
+    "hand_L": [
+      358,
+      833,
+      92,
+      158
+    ],
+    "hand_R": [
+      788,
+      878,
+      54,
+      189
+    ],
+    "head": [
+      595,
+      326,
+      152,
+      234
+    ],
+    "hair_front": [
+      582,
+      260,
+      186,
+      511
+    ],
+    "crown": [
+      575,
+      173,
+      225,
+      165
+    ],
+    "sword": [
+      29,
+      818,
+      456,
+      638
+    ],
+    "ribbon": [
+      159,
+      393,
+      1093,
+      1264
+    ]
+  },
+  "pivots": {
+    "hair_back_0": [
+      720,
+      350
+    ],
+    "hair_back_1": [
+      800,
+      560
+    ],
+    "hair_back_2": [
+      890,
+      780
+    ],
+    "ribbon_back": [
+      449.38454117343787,
+      487.10180296293953
+    ],
+    "skirt_back": [
+      670,
+      880
+    ],
+    "skirt_L": [
+      560,
+      900
+    ],
+    "skirt_R": [
+      790,
+      900
+    ],
+    "thigh_L": [
+      625,
+      1270
+    ],
+    "shin_L": [
+      625,
+      1400
+    ],
+    "foot_L": [
+      620,
+      1620
+    ],
+    "skirt_front": [
+      670,
+      900
+    ],
+    "torso": [
+      670,
+      620
+    ],
+    "upperarm_L": [
+      600,
+      580
+    ],
+    "upperarm_R": [
+      795,
+      580
+    ],
+    "forearm_L": [
+      480,
+      800
+    ],
+    "forearm_R": [
+      840,
+      840
+    ],
+    "sleeve_up_L": [
+      600,
+      580
+    ],
+    "sleeve_up_R": [
+      795,
+      580
+    ],
+    "sleeve_lo_L": [
+      480,
+      800
+    ],
+    "sleeve_lo_R": [
+      840,
+      840
+    ],
+    "ribbon_front": [
+      767.1125484713384,
+      630.1790249524176
+    ],
+    "hand_L": [
+      415,
+      875
+    ],
+    "hand_R": [
+      815,
+      915
+    ],
+    "head": [
+      670,
+      430
+    ],
+    "hair_front": [
+      660,
+      340
+    ],
+    "crown": [
+      680,
+      280
+    ],
+    "sword": [
+      370,
+      960
+    ]
+  },
+  "bones": {
+    "hair_back_0": "hair_b0",
+    "hair_back_1": "hair_b1",
+    "hair_back_2": "hair_b2",
+    "ribbon_back": "ribbon_00",
+    "skirt_back": "skirt_back",
+    "skirt_L": "skirt_L",
+    "skirt_R": "skirt_R",
+    "thigh_L": "thigh_L",
+    "shin_L": "shin_L",
+    "foot_L": "foot_L",
+    "skirt_front": "skirt_front",
+    "torso": "spine",
+    "upperarm_L": "upperarm_L",
+    "upperarm_R": "upperarm_R",
+    "forearm_L": "forearm_L",
+    "forearm_R": "forearm_R",
+    "sleeve_up_L": "upperarm_L",
+    "sleeve_up_R": "upperarm_R",
+    "sleeve_lo_L": "forearm_L",
+    "sleeve_lo_R": "forearm_R",
+    "ribbon_front": "ribbon_00",
+    "hand_L": "hand_L",
+    "hand_R": "hand_R",
+    "head": "head",
+    "hair_front": "hair_front",
+    "crown": "crown",
+    "sword": "sword"
+  }
+}

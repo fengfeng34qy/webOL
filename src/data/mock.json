@@ -1,0 +1,1224 @@
+{
+  "sources": [
+    {
+      "key": "craft",
+      "name": "锻造",
+      "boundByDefault": false
+    },
+    {
+      "key": "drop",
+      "name": "战斗掉落",
+      "boundByDefault": true
+    },
+    {
+      "key": "event",
+      "name": "活动",
+      "boundByDefault": true
+    },
+    {
+      "key": "mock",
+      "name": "系统初始",
+      "boundByDefault": false
+    },
+    {
+      "key": "quest",
+      "name": "任务奖励",
+      "boundByDefault": true
+    },
+    {
+      "key": "shop",
+      "name": "商店购买",
+      "boundByDefault": true
+    }
+  ],
+  "equipTemplates": [
+    {
+      "templateId": "amulet_1",
+      "name": "五行珠",
+      "slot": "amulet",
+      "iconKey": "tmpl.amulet_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "五行珠 · 护身符（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "amulet_2",
+      "name": "护身符",
+      "slot": "amulet",
+      "iconKey": "tmpl.amulet_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "护身符 · 护身符（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "armor_1",
+      "name": "布衣",
+      "slot": "armor",
+      "iconKey": "tmpl.armor_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "布衣 · 衣服（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "armor_2",
+      "name": "玄铁甲",
+      "slot": "armor",
+      "iconKey": "tmpl.armor_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "玄铁甲 · 衣服（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "belt_1",
+      "name": "皮质腰带",
+      "slot": "belt",
+      "iconKey": "tmpl.belt_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "皮质腰带 · 腰带（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "belt_2",
+      "name": "龙纹腰带",
+      "slot": "belt",
+      "iconKey": "tmpl.belt_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "龙纹腰带 · 腰带（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "cloak_1",
+      "name": "青云披风",
+      "slot": "cloak",
+      "iconKey": "tmpl.cloak_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "青云披风 · 披风（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "cloak_2",
+      "name": "烈焰披风",
+      "slot": "cloak",
+      "iconKey": "tmpl.cloak_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "烈焰披风 · 披风（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "helm_1",
+      "name": "玄铁头盔",
+      "slot": "helm",
+      "iconKey": "tmpl.helm_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "玄铁头盔 · 头盔（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "helm_2",
+      "name": "流云冠",
+      "slot": "helm",
+      "iconKey": "tmpl.helm_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "流云冠 · 头盔（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "lring_1",
+      "name": "银戒指",
+      "slot": "lring",
+      "iconKey": "tmpl.lring_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "银戒指 · 左戒指（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "lring_2",
+      "name": "金戒指",
+      "slot": "lring",
+      "iconKey": "tmpl.lring_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "金戒指 · 左戒指（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "mask_1",
+      "name": "青铜面具",
+      "slot": "mask",
+      "iconKey": "tmpl.mask_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "青铜面具 · 面具（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "mask_2",
+      "name": "幽液面罩",
+      "slot": "mask",
+      "iconKey": "tmpl.mask_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "幽液面罩 · 面具（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "necklace_1",
+      "name": "珍珠项链",
+      "slot": "necklace",
+      "iconKey": "tmpl.necklace_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "珍珠项链 · 项链（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "necklace_2",
+      "name": "七彩项链",
+      "slot": "necklace",
+      "iconKey": "tmpl.necklace_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "七彩项链 · 项链（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "rring_1",
+      "name": "银戒指",
+      "slot": "rring",
+      "iconKey": "tmpl.rring_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "银戒指 · 右戒指（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "rring_2",
+      "name": "金戒指",
+      "slot": "rring",
+      "iconKey": "tmpl.rring_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "金戒指 · 右戒指（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "shenyu_14",
+      "name": "神羽",
+      "slot": "helm",
+      "iconKey": "tmpl.shenyu_14",
+      "color": 8374512,
+      "requirements": {
+        "level": 100,
+        "gender": "female"
+      },
+      "requirementText": "等级100 / 女性",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "神羽 · 十四级女帽\n经典版基础参考：强法16、法力18%、抗人法16、抗仙法5、命中-10。"
+    },
+    {
+      "templateId": "shoes_1",
+      "name": "布鞋",
+      "slot": "shoes",
+      "iconKey": "tmpl.shoes_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "布鞋 · 鞋子（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "shoes_2",
+      "name": "疾风靴",
+      "slot": "shoes",
+      "iconKey": "tmpl.shoes_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "疾风靴 · 鞋子（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "trinket_1",
+      "name": "玉佩",
+      "slot": "trinket",
+      "iconKey": "tmpl.trinket_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "玉佩 · 挂件（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "trinket_2",
+      "name": "玲珑玉佩",
+      "slot": "trinket",
+      "iconKey": "tmpl.trinket_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "玲珑玉佩 · 挂件（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "weapon_1",
+      "name": "青锋剑",
+      "slot": "weapon",
+      "iconKey": "tmpl.weapon_1",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "青锋剑 · 武器（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "weapon_2",
+      "name": "寒霜剑",
+      "slot": "weapon",
+      "iconKey": "tmpl.weapon_2",
+      "color": 13215840,
+      "requirements": null,
+      "requirementText": "",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "寒霜剑 · 武器（基础属性沿用经典版简化参考）"
+    },
+    {
+      "templateId": "xingchen_14",
+      "name": "星辰",
+      "slot": "necklace",
+      "iconKey": "tmpl.xingchen_14",
+      "color": 11700960,
+      "requirements": {
+        "level": 130,
+        "gender": "female"
+      },
+      "requirementText": "等级130 / 女性",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "星辰 · 十四级项链\n经典版基础参考：气血32%、法力32%；随机项样例为灵性+8、抗雷+14。"
+    },
+    {
+      "templateId": "xuanhuo_14",
+      "name": "玄火",
+      "slot": "armor",
+      "iconKey": "tmpl.xuanhuo_14",
+      "color": 14178367,
+      "requirements": {
+        "level": 100,
+        "gender": "female"
+      },
+      "requirementText": "等级100 / 女性",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "玄火 · 十四级女衣\n经典版基础参考：强法15、防御3200、法力36%、物理吸收10、抗人法16。"
+    },
+    {
+      "templateId": "zhuiri_14",
+      "name": "追日",
+      "slot": "shoes",
+      "iconKey": "tmpl.zhuiri_14",
+      "color": 7327882,
+      "requirements": {
+        "level": 130,
+        "gender": "female"
+      },
+      "requirementText": "等级130 / 女性",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "追日 · 十四级鞋子\n经典版基础参考：敏捷+100；随机项样例为灵性+8、抗雷+12。"
+    },
+    {
+      "templateId": "zhuxian_14",
+      "name": "诛仙",
+      "slot": "weapon",
+      "iconKey": "tmpl.zhuxian_14",
+      "color": 15255656,
+      "requirements": {
+        "level": 100,
+        "gender": "female"
+      },
+      "requirementText": "等级100 / 女性",
+      "sourceAllow": [
+        "mock",
+        "drop",
+        "quest",
+        "craft",
+        "shop",
+        "event"
+      ],
+      "stackable": false,
+      "baseDesc": "诛仙 · 十四级武器\n经典版基础参考：强法40、攻击2500；官方藏宝阁确认诛仙为十四级武器。"
+    }
+  ],
+  "equipInstances": [
+    {
+      "instanceUid": "amulet_1#0001",
+      "templateId": "amulet_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "amulet_1",
+      "bonuses": {
+        "mp": 40
+      }
+    },
+    {
+      "instanceUid": "amulet_2#0001",
+      "templateId": "amulet_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "amulet_2",
+      "bonuses": {
+        "hp": 60,
+        "mp": 80
+      }
+    },
+    {
+      "instanceUid": "armor_1#0001",
+      "templateId": "armor_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "armor_1",
+      "bonuses": {
+        "hp": 100,
+        "def": 8
+      }
+    },
+    {
+      "instanceUid": "armor_2#0001",
+      "templateId": "armor_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "armor_2",
+      "bonuses": {
+        "hp": 180,
+        "def": 14
+      }
+    },
+    {
+      "instanceUid": "belt_1#0001",
+      "templateId": "belt_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "belt_1",
+      "bonuses": {
+        "hp": 70
+      }
+    },
+    {
+      "instanceUid": "belt_2#0001",
+      "templateId": "belt_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "belt_2",
+      "bonuses": {
+        "hp": 130,
+        "def": 3
+      }
+    },
+    {
+      "instanceUid": "cloak_1#0001",
+      "templateId": "cloak_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "cloak_1",
+      "bonuses": {
+        "hp": 120,
+        "def": 4
+      }
+    },
+    {
+      "instanceUid": "cloak_2#0001",
+      "templateId": "cloak_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "cloak_2",
+      "bonuses": {
+        "hp": 200,
+        "def": 6
+      }
+    },
+    {
+      "instanceUid": "helm_1#0001",
+      "templateId": "helm_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "helm_1",
+      "bonuses": {
+        "hp": 80,
+        "def": 5
+      }
+    },
+    {
+      "instanceUid": "helm_2#0001",
+      "templateId": "helm_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "helm_2",
+      "bonuses": {
+        "hp": 140,
+        "def": 7
+      }
+    },
+    {
+      "instanceUid": "lring_1#0001",
+      "templateId": "lring_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "lring_1",
+      "bonuses": {
+        "atk": 6
+      }
+    },
+    {
+      "instanceUid": "lring_2#0001",
+      "templateId": "lring_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "lring_2",
+      "bonuses": {
+        "atk": 10
+      }
+    },
+    {
+      "instanceUid": "mask_1#0001",
+      "templateId": "mask_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "mask_1",
+      "bonuses": {
+        "def": 3
+      }
+    },
+    {
+      "instanceUid": "mask_2#0001",
+      "templateId": "mask_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "mask_2",
+      "bonuses": {
+        "hp": 60,
+        "def": 5
+      }
+    },
+    {
+      "instanceUid": "necklace_1#0001",
+      "templateId": "necklace_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "necklace_1",
+      "bonuses": {
+        "mp": 50
+      }
+    },
+    {
+      "instanceUid": "necklace_2#0001",
+      "templateId": "necklace_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "necklace_2",
+      "bonuses": {
+        "mp": 90,
+        "spd": 4
+      }
+    },
+    {
+      "instanceUid": "rring_1#0001",
+      "templateId": "rring_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "rring_1",
+      "bonuses": {
+        "atk": 6
+      }
+    },
+    {
+      "instanceUid": "rring_2#0001",
+      "templateId": "rring_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "rring_2",
+      "bonuses": {
+        "atk": 10
+      }
+    },
+    {
+      "instanceUid": "shenyu_14#0001",
+      "templateId": "shenyu_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "神羽",
+      "bonuses": {
+        "mpPct": 18,
+        "hitPenalty": 10,
+        "resistances": {
+          "fire": 5,
+          "seal": 16
+        }
+      },
+      "requirements": {
+        "spirit": 400
+      }
+    },
+    {
+      "instanceUid": "shoes_1#0001",
+      "templateId": "shoes_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "shoes_1",
+      "bonuses": {
+        "spd": 8
+      }
+    },
+    {
+      "instanceUid": "shoes_2#0001",
+      "templateId": "shoes_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "shoes_2",
+      "bonuses": {
+        "spd": 14
+      }
+    },
+    {
+      "instanceUid": "trinket_1#0001",
+      "templateId": "trinket_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "trinket_1",
+      "bonuses": {
+        "mp": 60
+      }
+    },
+    {
+      "instanceUid": "trinket_2#0001",
+      "templateId": "trinket_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "trinket_2",
+      "bonuses": {
+        "mp": 110
+      }
+    },
+    {
+      "instanceUid": "weapon_1#0001",
+      "templateId": "weapon_1",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "weapon_1",
+      "bonuses": {
+        "atk": 18
+      }
+    },
+    {
+      "instanceUid": "weapon_2#0001",
+      "templateId": "weapon_2",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "weapon_2",
+      "bonuses": {
+        "atk": 30
+      }
+    },
+    {
+      "instanceUid": "xingchen_14#0001",
+      "templateId": "xingchen_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "星辰",
+      "bonuses": {
+        "hpPct": 32,
+        "mpPct": 32,
+        "attributes": {
+          "spirit": 8
+        },
+        "resistances": {
+          "thunder": 14
+        }
+      }
+    },
+    {
+      "instanceUid": "xuanhuo_14#0001",
+      "templateId": "xuanhuo_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "玄火",
+      "bonuses": {
+        "def": 3200,
+        "mpPct": 36,
+        "resistances": {
+          "seal": 16,
+          "physical": 10
+        }
+      },
+      "requirements": {
+        "spirit": 400
+      }
+    },
+    {
+      "instanceUid": "zhuiri_14#0001",
+      "templateId": "zhuiri_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "追日",
+      "bonuses": {
+        "spd": 100,
+        "attributes": {
+          "spirit": 8
+        },
+        "resistances": {
+          "thunder": 12
+        }
+      }
+    },
+    {
+      "instanceUid": "zhuxian_14#0001",
+      "templateId": "zhuxian_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "诛仙",
+      "bonuses": {
+        "atk": 2500,
+        "spellPowerFire": 48
+      },
+      "requirements": {
+        "spirit": 400
+      }
+    },
+    {
+      "instanceUid": "zhuxian_14#0002",
+      "templateId": "zhuxian_14",
+      "source": "mock",
+      "bound": false,
+      "obtainedFrom": "mock 数据",
+      "obtainedAt": null,
+      "rollSeed": 0,
+      "note": null,
+      "displayName": "诛仙",
+      "bonuses": {
+        "atk": 2500,
+        "spellPowerFire": 70,
+        "resistances": {
+          "thunder": 8
+        }
+      },
+      "requirements": {
+        "spirit": 400
+      }
+    }
+  ],
+  "starterEquipmentUids": [
+    "zhuxian_14#0001",
+    "shenyu_14#0001",
+    "xuanhuo_14#0001",
+    "xingchen_14#0001",
+    "zhuiri_14#0001",
+    "zhuxian_14#0002"
+  ],
+  "items": [
+    {
+      "id": "crystal",
+      "name": "水晶",
+      "kind": "material",
+      "color": 8374512,
+      "desc": "打造材料",
+      "stack": 99
+    },
+    {
+      "id": "herb",
+      "name": "草药",
+      "kind": "material",
+      "color": 5216858,
+      "desc": "炼药材料",
+      "stack": 99
+    },
+    {
+      "id": "home_portal",
+      "name": "飞行旗",
+      "kind": "consumable",
+      "color": 9326528,
+      "desc": "传送回城（本项目暂不可用）",
+      "stack": 20
+    },
+    {
+      "id": "hp_pill",
+      "name": "补血丹",
+      "kind": "consumable",
+      "color": 14178367,
+      "use": {
+        "hp": 200
+      },
+      "desc": "恢复气血 200",
+      "stack": 99
+    },
+    {
+      "id": "incense",
+      "name": "香火",
+      "kind": "material",
+      "color": 14196800,
+      "desc": "任务材料",
+      "stack": 99
+    },
+    {
+      "id": "mp_pill",
+      "name": "补法丹",
+      "kind": "consumable",
+      "color": 4884152,
+      "use": {
+        "mp": 100
+      },
+      "desc": "恢复法力 100",
+      "stack": 99
+    },
+    {
+      "id": "pet_food",
+      "name": "召唤兽口粮",
+      "kind": "consumable",
+      "color": 13215840,
+      "use": {
+        "hp": 100
+      },
+      "desc": "召唤兽恢复气血",
+      "stack": 99
+    },
+    {
+      "id": "shenyu_14",
+      "name": "神羽",
+      "kind": "equipment",
+      "color": 8374512,
+      "equipmentId": "shenyu_14",
+      "desc": "十四级女帽 · 右键装备",
+      "stack": 1
+    },
+    {
+      "id": "xingchen_14",
+      "name": "星辰",
+      "kind": "equipment",
+      "color": 11700960,
+      "equipmentId": "xingchen_14",
+      "desc": "十四级项链 · 右键装备",
+      "stack": 1
+    },
+    {
+      "id": "xuanhuo_14",
+      "name": "玄火",
+      "kind": "equipment",
+      "color": 14178367,
+      "equipmentId": "xuanhuo_14",
+      "desc": "十四级女衣 · 右键装备",
+      "stack": 1
+    },
+    {
+      "id": "zhuiri_14",
+      "name": "追日",
+      "kind": "equipment",
+      "color": 7327882,
+      "equipmentId": "zhuiri_14",
+      "desc": "十四级鞋子 · 右键装备",
+      "stack": 1
+    },
+    {
+      "id": "zhuxian_14",
+      "name": "诛仙",
+      "kind": "equipment",
+      "color": 15255656,
+      "equipmentId": "zhuxian_14",
+      "desc": "十四级武器 · 右键装备",
+      "stack": 1
+    },
+    {
+      "id": "pet_neidan",
+      "name": "召唤兽内丹",
+      "kind": "material",
+      "color": 13110844,
+      "desc": "蕴藏强大灵气的召唤兽内丹，召唤兽吞服后可领会特殊技能。",
+      "stack": 1
+    }
+  ],
+  "initialSession": {
+    "silver": 500,
+    "petLevel": 0,
+    "heroLevel": 100,
+    "heroAttributes": {
+      "spirit": 100,
+      "agility": 100,
+      "strength": 100,
+      "constitution": 100
+    },
+    "starterBagItems": [
+      {
+        "count": 3,
+        "itemId": "hp_pill"
+      },
+      {
+        "count": 2,
+        "itemId": "mp_pill"
+      }
+    ],
+    "heroUnallocatedPoints": 400
+  }
+}
